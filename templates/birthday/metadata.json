@@ -1,0 +1,6 @@
+{
+  "name": "Premium Birthday Template",
+  "description": "An elegant, cinematic, and emotional digital birthday gift website template designed with premium animations, immersive sound, and custom transitions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

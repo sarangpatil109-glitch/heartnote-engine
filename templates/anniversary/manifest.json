@@ -1,0 +1,19 @@
+{
+  "id": "anniversary",
+  "name": "Forever Story",
+  "version": "1.0.0",
+  "author": "HeartNote Studio",
+  "category": "anniversary",
+  "description": "An ultra-luxurious anniversary template with wax-sealed letter, relationship timelines, and interactive memory book elements.",
+  "premium": true,
+  "supported_media": ["photo", "video"],
+  "tags": ["anniversary", "wine", "gold", "wax-seal", "interactive"],
+  "thumbnail": "thumbnail.webp",
+  "preview_images": [],
+  "supported_themes": ["romantic", "luxury"],
+  "supported_music": [
+    { "name": "Acoustic Love Song", "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" }
+  ],
+  "required_fields": ["from_name", "to_name", "message", "event_date"],
+  "optional_fields": []
+}

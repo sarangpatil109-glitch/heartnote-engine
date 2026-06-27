@@ -1,0 +1,38 @@
+{
+  "name": "Golden Celebration",
+  "product_type": "birthday",
+  "version": "1",
+  "description": "A vibrant, cinematic birthday experience with glassmorphism, ambient particles, interactive cake, and a warm gold palette.",
+  "colors": {
+    "background":   "#0d0d12",
+    "surface":      "#141420",
+    "surface_2":    "#1c1c2e",
+    "text":         "#f0eaff",
+    "text_muted":   "#7b7490",
+    "accent":       "#c778dd",
+    "accent_soft":  "rgba(199,120,221,0.15)",
+    "gold":         "#d4a84b"
+  },
+  "fonts": {
+    "display": "Playfair Display",
+    "body":    "Inter",
+    "display_google_url": "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap"
+  },
+  "gallery": {
+    "layout":     "carousel",
+    "max_photos": 10,
+    "lightbox":   true
+  },
+  "hero": {
+    "layout":     "text-centered",
+    "show_photo": false
+  },
+  "video": {
+    "label": "A birthday film just for you"
+  },
+  "animation": {
+    "style":       "fade-up",
+    "duration_ms": 600,
+    "stagger_ms":  60
+  }
+}

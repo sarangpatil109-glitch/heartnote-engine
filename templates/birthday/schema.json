@@ -1,0 +1,38 @@
+{
+  "id": "birthday",
+  "name": "Golden Celebration",
+  "category": "birthday",
+  "version": "1.0.0",
+  "supported_media": {
+    "photos": { "min": 1, "max": 10 },
+    "videos": { "min": 0, "max": 2 }
+  },
+  "fields": [
+    { "name": "from_name", "label": "From Name", "type": "text", "required": true },
+    { "name": "to_name", "label": "To Name", "type": "text", "required": true },
+    { "name": "message", "label": "Birthday Wishes", "type": "textarea", "required": true },
+    { "name": "event_date", "label": "Birth Date", "type": "date", "required": true }
+  ],
+  "theme": {
+    "fonts": ["Playfair Display", "Inter"],
+    "colors": {
+      "background": "#0d0d12",
+      "surface": "#141420",
+      "accent": "#c778dd",
+      "text": "#f0eaff",
+      "gold": "#d4a84b"
+    },
+    "animations": {
+      "style": "fade-up",
+      "duration_ms": 600
+    }
+  },
+  "sections": [
+    { "id": "hero", "name": "Hero Message", "optional": false },
+    { "id": "letter", "name": "Sealed Letter", "optional": false },
+    { "id": "countdown", "name": "Birthday Countdown", "optional": true },
+    { "id": "gallery", "name": "Wishes Carousel", "optional": true },
+    { "id": "video", "name": "Cinematic Film", "optional": true },
+    { "id": "cake", "name": "Interactive Cake", "optional": false }
+  ]
+}

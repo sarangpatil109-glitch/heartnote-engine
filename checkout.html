@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Payment — HeartNote</title>
+  <meta name="description" content="Secure checkout for your HeartNote." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <!-- Cashfree JS SDK (loaded conditionally after session is ready) -->
+  <!-- Script tag injected dynamically so we can control timing -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Tokens (Midnight Apology — mirrored from theme.json) ────────────── */
+    :root {
+      --bg:           #0a0c14;
+      --surface:      #111422;
+      --surface-2:    #181c2e;
+      --surface-3:    #1e2236;
+      --text:         #ede8df;
+      --text-muted:   #7a7485;
+      --accent:       #c9645a;
+      --accent-dark:  #a84a41;
+      --accent-soft:  rgba(201,100,90,.12);
+      --gold:         #c9a96e;
+      --gold-soft:    rgba(201,169,110,.10);
+      --gold-border:  rgba(201,169,110,.22);
+      --success:      #5ab88a;
+      --success-soft: rgba(90,184,138,.12);
+      --danger:       #d9534f;
+      --danger-soft:  rgba(217,83,79,.12);
+      --border:       rgba(237,232,223,.07);
+      --radius-sm:    10px;
+      --radius-md:    14px;
+      --radius-lg:    20px;
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-body:    "Inter", system-ui, sans-serif;
+      --ease:         cubic-bezier(.4,0,.2,1);
+      --ease-spring:  cubic-bezier(.34,1.56,.64,1);
+      --dur:          .24s;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── Ambient ────────────────────────────────────────────────────────── */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 75% 45% at 50% -8%, rgba(201,100,90,.09) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 35% at 95% 105%, rgba(201,169,110,.06) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Card ───────────────────────────────────────────────────────────── */
+    .hn-card {
+      position: relative;
+      z-index: 1;
+      width: min(480px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px 36px;
+      box-shadow:
+        0 1px 0 rgba(255,255,255,.04) inset,
+        0 24px 64px rgba(0,0,0,.45),
+        0 4px 16px rgba(0,0,0,.25);
+      animation: fadeUp .5s var(--ease) both;
+    }
+
+    .hn-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 8%; right: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius: 0 0 4px 4px;
+      opacity: .45;
+    }
+
+    /* ── Logo ───────────────────────────────────────────────────────────── */
+    .hn-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 28px;
+    }
+
+    .hn-logo-icon {
+      width: 30px; height: 30px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .hn-logo-icon svg { width: 15px; height: 15px; fill: #fff; }
+
+    .hn-logo-text {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: .03em;
+    }
+
+    /* ── State panels ───────────────────────────────────────────────────── */
+    .hn-state { display: none; flex-direction: column; align-items: center; text-align: center; gap: 0; }
+    .hn-state.active { display: flex; }
+
+    /* ── State: Loading ─────────────────────────────────────────────────── */
+    .hn-spinner-wrap {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .hn-spinner {
+      width: 28px; height: 28px;
+      border: 3px solid rgba(201,100,90,.25);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .65s linear infinite;
+    }
+
+    /* ── State: Success ─────────────────────────────────────────────────── */
+    .hn-icon-wrap {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .hn-icon-wrap.success { background: var(--success-soft); }
+    .hn-icon-wrap.danger  { background: var(--danger-soft); }
+    .hn-icon-wrap.pending { background: var(--gold-soft); }
+
+    .hn-icon-wrap svg { width: 28px; height: 28px; }
+    .hn-icon-wrap.success svg { color: var(--success); }
+    .hn-icon-wrap.danger  svg { color: var(--danger); }
+    .hn-icon-wrap.pending svg { color: var(--gold); }
+
+    /* ── Typography ─────────────────────────────────────────────────────── */
+    .hn-state-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .hn-state-sub {
+      font-size: .825rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 320px;
+    }
+
+    /* ── Order summary chip ─────────────────────────────────────────────── */
+    .hn-order-summary {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin: 24px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hn-summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .8rem;
+    }
+
+    .hn-summary-label { color: var(--text-muted); font-weight: 400; }
+    .hn-summary-value { color: var(--text);        font-weight: 500; }
+
+    .hn-summary-divider { border: none; border-top: 1px solid var(--border); }
+
+    .hn-summary-total-label { color: var(--text); font-weight: 600; font-size: .875rem; }
+    .hn-summary-total-value { color: var(--gold); font-weight: 700; font-size: 1.05rem; font-family: var(--font-display); }
+
+    /* ── Buttons ────────────────────────────────────────────────────────── */
+    .hn-btn {
+      width: 100%;
+      padding: 15px 24px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: .875rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      gap: 9px;
+      transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), filter var(--dur);
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      margin-top: 8px;
+    }
+
+    .hn-btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      box-shadow: 0 4px 22px rgba(201,100,90,.38), 0 1px 0 rgba(255,255,255,.12) inset;
+    }
+
+    .hn-btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(201,100,90,.48), 0 1px 0 rgba(255,255,255,.12) inset;
+      filter: brightness(1.06);
+    }
+
+    .hn-btn-primary:disabled { opacity: .55; cursor: not-allowed; filter: saturate(.5); }
+
+    .hn-btn-primary svg { width: 16px; height: 16px; }
+
+    .hn-btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .hn-btn-ghost:hover { border-color: rgba(237,232,223,.18); color: var(--text); }
+
+    /* ── Security badge ─────────────────────────────────────────────────── */
+    .hn-secure-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 20px;
+      font-size: .68rem;
+      color: var(--text-muted);
+      opacity: .5;
+    }
+
+    .hn-secure-badge svg { width: 12px; height: 12px; }
+
+    /* ── Cashfree drop target ───────────────────────────────────────────── */
+    #cashfree-payment-element {
+      width: 100%;
+      margin: 20px 0 0;
+      /* Cashfree SDK injects its iframe here */
+    }
+
+    /* ── Pending: poll message ──────────────────────────────────────────── */
+    .hn-poll-msg {
+      font-size: .72rem;
+      color: var(--text-muted);
+      margin-top: 16px;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hn-poll-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .4; transform: scale(.75); }
+    }
+
+    /* ── Chip ───────────────────────────────────────────────────────────── */
+    .hn-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .hn-chip svg { width: 13px; height: 13px; color: var(--gold); flex-shrink: 0; margin-top: 1px; }
+    .hn-chip p { font-size: .72rem; color: var(--gold); line-height: 1.45; }
+
+    /* ── Animations ─────────────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Mobile ─────────────────────────────────────────────────────────── */
+    @media (max-width: 480px) {
+      .hn-card { padding: 30px 20px 28px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hn-card" role="main">
+
+    <!-- Logo -->
+    <div class="hn-logo" aria-label="HeartNote">
+      <span class="hn-logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </span>
+      <span class="hn-logo-text">HeartNote</span>
+    </div>
+
+    <!-- ── STATE: LOADING ────────────────────────────────────────────────── -->
+    <div class="hn-state active" id="state-loading" aria-live="polite">
+      <div class="hn-spinner-wrap" aria-hidden="true">
+        <div class="hn-spinner"></div>
+      </div>
+      <h1 class="hn-state-title" style="font-size:1.25rem;">Preparing checkout…</h1>
+      <p class="hn-state-sub">Please wait while we set up your secure payment.</p>
+    </div>
+
+    <!-- ── STATE: CHECKOUT (SDK mount point + summary) ───────────────────── -->
+    <div class="hn-state" id="state-checkout" aria-live="polite">
+      <h1 class="hn-state-title">Complete your payment</h1>
+      <p class="hn-state-sub">You're one step away from sending your HeartNote.</p>
+
+      <!-- Order summary -->
+      <div class="hn-order-summary" id="order-summary" aria-label="Order summary">
+        <div class="hn-summary-row">
+          <span class="hn-summary-label">From</span>
+          <span class="hn-summary-value" id="sum-from">—</span>
+        </div>
+        <div class="hn-summary-row">
+          <span class="hn-summary-label">To</span>
+          <span class="hn-summary-value" id="sum-to">—</span>
+        </div>
+        <div class="hn-summary-row">
+          <span class="hn-summary-label">Occasion</span>
+          <span class="hn-summary-value" id="sum-occasion">—</span>
+        </div>
+        <hr class="hn-summary-divider" />
+        <div class="hn-summary-row">
+          <span class="hn-summary-total-label">Total</span>
+          <span class="hn-summary-total-value" id="sum-amount">₹0</span>
+        </div>
+      </div>
+
+      <!-- Cashfree SDK mounts its UI here -->
+      <div id="cashfree-payment-element" aria-label="Payment form"></div>
+
+      <div class="hn-chip">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 1a4.5 4.5 0 0 0-4.5 4.5V9H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-.5V5.5A4.5 4.5 0 0 0 10 1zm3 8V5.5a3 3 0 1 0-6 0V9h6z" clip-rule="evenodd"/></svg>
+        <p>Payments are processed securely by Cashfree. HeartNote never stores your card details.</p>
+      </div>
+
+      <div class="hn-secure-badge">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 1a4.5 4.5 0 0 0-4.5 4.5V9H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-.5V5.5A4.5 4.5 0 0 0 10 1zm3 8V5.5a3 3 0 1 0-6 0V9h6z" clip-rule="evenodd"/></svg>
+        256-bit SSL encryption · PCI DSS compliant
+      </div>
+    </div>
+
+    <!-- ── STATE: SUCCESS ────────────────────────────────────────────────── -->
+    <div class="hn-state" id="state-success" aria-live="polite">
+      <div class="hn-icon-wrap success" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/>
+        </svg>
+      </div>
+      <h1 class="hn-state-title">Payment successful!</h1>
+      <p class="hn-state-sub">
+        Your HeartNote is being created. This takes just a few seconds.
+        You'll be redirected automatically.
+      </p>
+      <div style="margin-top:24px; width:100%;">
+        <div class="hn-spinner-wrap" style="margin:0 auto;" aria-hidden="true">
+          <div class="hn-spinner"></div>
+        </div>
+        <p class="hn-poll-msg" style="justify-content:center; margin-top:12px;">
+          <span class="hn-poll-dot"></span>
+          Generating your HeartNote website…
+        </p>
+      </div>
+    </div>
+
+    <!-- ── STATE: FAILED ─────────────────────────────────────────────────── -->
+    <div class="hn-state" id="state-failed" aria-live="assertive">
+      <div class="hn-icon-wrap danger" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+        </svg>
+      </div>
+      <h1 class="hn-state-title">Payment failed</h1>
+      <p class="hn-state-sub" id="failed-reason">
+        Something went wrong with your payment. Your order details are saved — please try again.
+      </p>
+      <button class="hn-btn hn-btn-primary" id="btn-retry" style="margin-top:24px;" type="button">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M15.312 11.424a5.5 5.5 0 0 1-9.201 2.466l-.312-.311h2.433a.75.75 0 0 0 0-1.5H5.498a.75.75 0 0 0-.75.75v3.668a.75.75 0 0 0 1.5 0v-1.874l.308.31a7 7 0 0 0 11.706-3.135.75.75 0 0 0-1.45-.39zm-1.22-3.368a5.5 5.5 0 0 0-9.207-2.441l-.311.31V3.75a.75.75 0 0 0-1.5 0v3.668c0 .414.336.75.75.75h3.75a.75.75 0 0 0 0-1.5H5.871l.311-.31A7 7 0 0 1 16.573 9.132a.75.75 0 1 0 1.45-.39 8.5 8.5 0 0 0-3.931-6.686z" clip-rule="evenodd"/></svg>
+        Try Again
+      </button>
+      <a class="hn-btn hn-btn-ghost" href="/customer-form.html" style="margin-top:8px;" id="btn-back-form">
+        Back to my details
+      </a>
+    </div>
+
+    <!-- ── STATE: PENDING ────────────────────────────────────────────────── -->
+    <div class="hn-state" id="state-pending" aria-live="polite">
+      <div class="hn-icon-wrap pending" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/>
+        </svg>
+      </div>
+      <h1 class="hn-state-title">Payment pending</h1>
+      <p class="hn-state-sub">
+        Your payment is being confirmed by your bank. We'll update your HeartNote as soon as it clears.
+        This page will refresh automatically.
+      </p>
+      <div class="hn-poll-msg" style="margin-top:16px; justify-content:center;">
+        <span class="hn-poll-dot"></span>
+        Checking payment status…
+      </div>
+    </div>
+
+    <!-- ── STATE: ERROR (generic / network) ─────────────────────────────── -->
+    <div class="hn-state" id="state-error" aria-live="assertive">
+      <div class="hn-icon-wrap danger" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+        </svg>
+      </div>
+      <h1 class="hn-state-title">Something went wrong</h1>
+      <p class="hn-state-sub" id="error-msg">
+        We couldn't start your checkout. Please try again or contact support.
+      </p>
+      <a class="hn-btn hn-btn-primary" href="/customer-form.html" style="margin-top:24px;">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10z" clip-rule="evenodd"/></svg>
+        Go back
+      </a>
+    </div>
+
+  </div><!-- /.hn-card -->
+
+  <script>
+  "use strict";
+  /* ══════════════════════════════════════════════════════════════════
+     CHECKOUT PAGE — HeartNote Cashfree Integration
+     ─────────────────────────────────────────────────────────────────
+     Flow:
+       1. Read order_id + draft from sessionStorage / URL params
+       2. POST /api/payment/create-order  → paymentSessionId
+       3. Load Cashfree JS SDK
+       4. Mount Cashfree hosted checkout component
+       5. Handle return URL with order_id + order_token
+       6. On SUCCESS -> switch to "success" state -> poll /api/payment/status
+          until status === "live" -> redirect /my-website?order=xxx
+       7. On FAILED   → switch to "failed" state → offer retry
+       8. On PENDING  → switch to "pending" state → poll until resolved
+  ═══════════════════════════════════════════════════════════════════ */
+
+  /* ── Config ────────────────────────────────────────────────────── */
+  const CF_ENV        = "{{CF_ENV}}";          // injected by server (sandbox|production)
+  const CF_APP_ID     = "{{CF_APP_ID}}";       // injected by server (used by JS SDK)
+  const POLL_INTERVAL = 3000;                  // ms between status polls
+  const POLL_TIMEOUT  = 120_000;               // 2 min max polling
+
+  const CF_SDK_URL = CF_ENV === "production"
+    ? "https://sdk.cashfree.com/js/v3/cashfree.js"
+    : "https://sdk.cashfree.com/js/v3/cashfree.js"; // same URL; env set via sdk init mode
+
+  /* ── Helpers ───────────────────────────────────────────────────── */
+  const params     = new URLSearchParams(window.location.search);
+  const urlOrderId = params.get("order_id");
+  const urlToken   = params.get("order_token");   // Cashfree return URL token
+
+  // Read draft saved by customer-form.html
+  let draft = {};
+  try { draft = JSON.parse(sessionStorage.getItem("hn_order_draft") || "{}"); } catch (_) {}
+
+  const orderId = urlOrderId || sessionStorage.getItem("hn_order_id") || "";
+
+  /* ── State machine ─────────────────────────────────────────────── */
+  const STATES = ["loading", "checkout", "success", "failed", "pending", "error"];
+
+  function setState(name) {
+    STATES.forEach((s) => {
+      const el = document.getElementById(`state-${s}`);
+      if (el) el.classList.toggle("active", s === name);
+    });
+  }
+
+  function showError(msg) {
+    const el = document.getElementById("error-msg");
+    if (el) el.textContent = msg;
+    setState("error");
+  }
+
+  /* ── Occasion labels ───────────────────────────────────────────── */
+  const OCCASION_LABELS = {
+    sorry:       "💌 Heartfelt Apology",
+    birthday:    "🎂 Birthday",
+    anniversary: "💕 Anniversary",
+    love:        "❤️ Love Note",
+    thankyou:    "🙏 Thank You",
+  };
+
+  /* ── Fill order summary ────────────────────────────────────────── */
+  function fillSummary(amount) {
+    const set = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val || "—";
+    };
+    set("sum-from",     draft.from_name);
+    set("sum-to",       draft.to_name);
+    set("sum-occasion", OCCASION_LABELS[draft.product_type] || draft.product_type);
+    set("sum-amount",   amount ? `₹${amount}` : "—");
+  }
+
+  /* ── Load Cashfree SDK dynamically ─────────────────────────────── */
+  function loadCfSdk() {
+    return new Promise((resolve, reject) => {
+      if (window.Cashfree) { resolve(); return; }
+      const s = document.createElement("script");
+      s.src   = CF_SDK_URL;
+      s.async = true;
+      s.onload  = resolve;
+      s.onerror = () => reject(new Error("Failed to load Cashfree SDK."));
+      document.head.appendChild(s);
+    });
+  }
+
+  /* ── Mount Cashfree payment component ──────────────────────────── */
+  function mountCashfreeCheckout(paymentSessionId) {
+    const cfMode = CF_ENV === "production" ? "production" : "sandbox";
+
+    // Cashfree JS SDK v3 — Checkout Component
+    const cashfree = window.Cashfree({ mode: cfMode });
+
+    const checkoutOptions = {
+      paymentSessionId,
+      redirectTarget: "_self",    // redirect within the same tab
+    };
+
+    // Mount into our designated div
+    cashfree.checkout(checkoutOptions).then((result) => {
+      // This callback fires if the SDK handles the redirect internally.
+      // For most flows, Cashfree redirects to return_url — handled in
+      // handleReturnUrl() below. This is a fallback.
+      if (result?.error)   { handleSdkError(result.error); }
+      if (result?.paymentDetails) { handleSdkSuccess(result.paymentDetails); }
+    }).catch((err) => {
+      handleSdkError(err);
+    });
+
+    setState("checkout");
+  }
+
+  /* ── Handle Cashfree return URL (after redirect back from payment) */
+  async function handleReturnUrl() {
+    // Cashfree appends order_id + order_token to return_url
+    if (!urlOrderId || !urlToken) return false;
+
+    // Determine status from URL or poll the server
+    const statusParam = params.get("transaction_status"); // populated by CF redirect
+
+    if (statusParam === "SUCCESS") {
+      await handleSuccess(urlOrderId);
+      return true;
+    }
+
+    if (statusParam === "FAILED") {
+      handleFailed("Your payment was declined. Please try a different payment method.");
+      return true;
+    }
+
+    if (statusParam === "PENDING" || !statusParam) {
+      // Poll the server to get the authoritative status
+      setState("pending");
+      await pollOrderStatus(urlOrderId);
+      return true;
+    }
+
+    return false;
+  }
+
+  /* ── Success handler ───────────────────────────────────────────── */
+  async function handleSuccess(oid) {
+    setState("success");
+    // Poll until generator marks order "live"
+    await pollOrderStatus(oid);
+  }
+
+  /* ── Failed handler ────────────────────────────────────────────── */
+  function handleFailed(reason) {
+    const el = document.getElementById("failed-reason");
+    if (el && reason) el.textContent = reason;
+
+    const retryBtn = document.getElementById("btn-retry");
+    if (retryBtn) {
+      retryBtn.addEventListener("click", () => {
+        // Reload page — will re-run create-order and re-mount SDK
+        window.location.href = `/checkout?order_id=${orderId || ""}`;
+      });
+    }
+
+    setState("failed");
+  }
+
+  /* ── SDK error / success callbacks ────────────────────────────── */
+  function handleSdkError(err) {
+    console.error("[Checkout] SDK error:", err);
+    handleFailed(err?.message || "Payment could not be processed.");
+  }
+
+  async function handleSdkSuccess(details) {
+    console.log("[Checkout] SDK success callback:", details);
+    await handleSuccess(orderId);
+  }
+
+  /* ── Poll /api/payment/status until resolved ───────────────────── */
+  async function pollOrderStatus(oid) {
+    const deadline = Date.now() + POLL_TIMEOUT;
+
+    while (Date.now() < deadline) {
+      await sleep(POLL_INTERVAL);
+
+      let data;
+      try {
+        const res = await fetch(`/api/payment/status/${oid}`);
+        if (!res.ok) continue;
+        data = await res.json();
+      } catch (_) {
+        continue;
+      }
+
+      const { status, websiteUrl } = data;
+
+      if (status === "live") {
+        // Generator finished — redirect to success page
+        const targetUrl = websiteUrl 
+          ? `/my-website?order=${oid}&url=${encodeURIComponent(websiteUrl)}`
+          : `/my-website?order=${oid}`;
+        window.location.href = targetUrl;
+        return;
+      }
+
+      if (status === "payment_failed" || status === "failed") {
+        handleFailed("Your payment could not be completed. Please try again.");
+        return;
+      }
+
+      if (status === "abandoned") {
+        handleFailed("You left the checkout before completing your payment.");
+        return;
+      }
+
+      // Still "paid" or "generated" — generator is running, keep polling
+      setState("success");  // ensure success state is shown while we wait
+    }
+
+    // Timeout — show success state but advise user to check email
+    setState("success");
+    const sub = document.querySelector("#state-success .hn-state-sub");
+    if (sub) {
+      sub.textContent =
+        "Your payment was received. Your HeartNote is taking a little longer than usual — " +
+        "you'll receive a confirmation once it's ready.";
+    }
+  }
+
+  /* ── Utility: sleep ────────────────────────────────────────────── */
+  function sleep(ms) {
+    return new Promise((r) => setTimeout(r, ms));
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     BOOTSTRAP
+  ═══════════════════════════════════════════════════════════════════ */
+  (async function init() {
+    // 1. Check if we're returning from a Cashfree redirect
+    const wasReturn = await handleReturnUrl();
+    if (wasReturn) return;
+
+    // 2. Fresh checkout — need an order ID
+    if (!orderId) {
+      showError("No order found. Please go back and complete your details.");
+      return;
+    }
+
+    // 3. Retrieve customer info — needed for create-order
+    const customerName  = draft.from_name || "HeartNote Customer";
+    // Email + phone MUST come from sessionStorage (set during order creation in /api/orders)
+    let customerEmail, customerPhone;
+    try {
+      const meta = JSON.parse(sessionStorage.getItem("hn_customer_meta") || "{}");
+      customerEmail = meta.email;
+      customerPhone = meta.phone;
+    } catch (_) {}
+
+    if (!customerEmail || !customerPhone) {
+      showError(
+        "Customer contact details are missing. Please go back and complete your details."
+      );
+      return;
+    }
+
+    // 4. Create Cashfree order via our backend
+    let paymentSessionId, amount;
+    try {
+      const res = await fetch("/api/payment/create-order", {
+        method:  "POST",
+        headers: { "Content-Type": "application/json" },
+        body:    JSON.stringify({
+          order_id: orderId,
+          customer: {
+            name:  customerName,
+            email: customerEmail,
+            phone: customerPhone,
+          },
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        // If already live, skip straight to my-website redirect
+        if (data.code === "ORDER_ALREADY_LIVE") {
+          window.location.href = `/my-website?order=${orderId}`;
+          return;
+        }
+        throw new Error(data.message || "Could not create payment order.");
+      }
+
+      paymentSessionId = data.paymentSessionId;
+      amount           = data.amount;   // returned by backend from order record
+
+    } catch (err) {
+      console.error("[Checkout] create-order error:", err);
+      showError(err.message || "Could not start checkout. Please try again.");
+      return;
+    }
+
+    // 5. Fill order summary
+    fillSummary(amount);
+
+    // 6. Load Cashfree SDK and mount checkout
+    try {
+      await loadCfSdk();
+      mountCashfreeCheckout(paymentSessionId);
+    } catch (err) {
+      console.error("[Checkout] SDK load error:", err);
+      showError("Could not load the payment module. Please refresh and try again.");
+    }
+  })();
+  </script>
+
+</body>
+</html>

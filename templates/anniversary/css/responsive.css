@@ -1,0 +1,61 @@
+/* Responsive Adjustments - Fine Tuning Spacing & Typography Across Screen Scales */
+
+/* 1. Ultra Wide Screens (Fluid Padding Clamp) */
+@media (min-width: 1600px) {
+  .container {
+    max-width: 1400px;
+  }
+  html {
+    font-size: 18px; /* Smooth scale-up for display grids */
+  }
+}
+
+/* 2. Laptops and Standard Desktops */
+@media (max-width: 1200px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+/* 3. Small Screen Heights (Prevent Hero cutoffs on mobile landscape) */
+@media (max-height: 580px) and (orientation: landscape) {
+  #hero, #forever {
+    min-height: auto;
+    padding: 6rem 1.25rem;
+  }
+  .hero-names {
+    font-size: 2.8rem;
+  }
+}
+
+/* 4. Fluid Utility Tweaks for Mobile Targets */
+@media (max-width: 576px) {
+  html {
+    font-size: 14px;
+  }
+  
+  section {
+    padding: var(--section-padding-mobile) 0;
+  }
+  
+  .glass-card {
+    padding: 1.5rem;
+  }
+  
+  .btn-luxury, .btn-luxury-outline {
+    width: 100%;
+    padding: 1rem 1.5rem;
+  }
+  
+  .luxury-divider::before,
+  .luxury-divider::after {
+    width: 40px;
+  }
+}
+
+/* 5. Safe Area Insets for Modern Smartphones */
+@supports (padding: env(safe-area-inset-bottom)) {
+  #floating-music-player {
+    bottom: calc(2rem + env(safe-area-inset-bottom));
+  }
+}

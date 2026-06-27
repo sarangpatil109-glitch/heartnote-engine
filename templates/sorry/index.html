@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Sincere Apology for {{to_name}}</title>
+    {{og_tags}}
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- 1. Luxury Loader Overlay -->
+    <div id="luxury-loader">
+      <div class="loader-ambient"></div>
+      <div class="loader-container">
+        <!-- SVG Monogram / Heart Emblem -->
+        <div class="loader-emblem">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="loader-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--color-gold)" />
+                <stop offset="100%" stop-color="var(--color-rose)" />
+              </linearGradient>
+            </defs>
+            <!-- Sincere mathematical heart contour -->
+            <path d="M 50,30 C 50,30 35,10 15,30 C -5,50 15,85 50,95 C 85,85 105,50 85,30 C 65,10 50,30 50,30 Z" />
+          </svg>
+        </div>
+        
+        <!-- Elegant counter & status indicators -->
+        <div class="loader-percentage">0%</div>
+        <div class="loader-subtitle">Gathering Memories</div>
+      </div>
+    </div>
+
+    <!-- 2. Ambient Shifting Aurora Backdrops -->
+    <div class="aurora-bg">
+      <div class="aurora-glow glow-1"></div>
+      <div class="aurora-glow glow-2"></div>
+      <div class="aurora-glow glow-3"></div>
+    </div>
+
+    <!-- 3. Primary Content Wrapper -->
+    <div class="content-wrapper">
+      <!-- Floating Audio Player on the Bottom-Right -->
+      <div class="floating-music-player">
+        <button class="mini-player disk-spinning" id="global-music-toggle" title="Play Ambient Music">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </button>
+        <!-- Expanded Status Banner -->
+        <div class="player-expanded" id="music-panel">
+          <div style="font-size: 0.75rem; font-family: var(--font-mono); color: var(--color-gold); text-transform: uppercase; letter-spacing: 0.1em; display: flex; justify-content: space-between;">
+            <span>Now Playing</span>
+            <span id="player-status-text">Ambient Waltz</span>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center; margin-top: 5px;">
+            <button class="audio-btn" id="player-prev" style="width:30px; height:30px;" title="Previous Track">«</button>
+            <button class="audio-btn" id="player-play" style="width:34px; height:34px;" title="Play/Pause">▶</button>
+            <button class="audio-btn" id="player-next" style="width:30px; height:30px;" title="Next Track">»</button>
+            <!-- Progress Line -->
+            <div class="audio-progress-container" id="player-progress" style="margin: 0 5px;">
+              <div class="audio-progress-bar" id="player-progress-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <main>
+        <!-- 1. Cinematic Hero Section -->
+        <section id="hero">
+          <canvas id="hero-fireflies" class="hero-canvas"></canvas>
+          <div class="container">
+            <div class="hero-content reveal-element">
+              <span class="hero-tagline">A Sincere Confession</span>
+              <h1 class="hero-title font-sans">I'm Sorry</h1>
+              <div class="hero-recipient">{{to_name}}</div>
+              <p class="hero-subtitle">
+                A journey through our beautiful moments, a heartfelt confession, and a sincere promise for our tomorrow. Please walk with me once more.
+              </p>
+              <a href="#letter" class="btn-luxury">
+                <span>Enter Our Story</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-left: 5px;">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+          
+          <!-- Floating Scroll Down Guidance -->
+          <div class="scroll-indicator">
+            <span class="scroll-text">Scroll to Begin</span>
+            <div class="scroll-mouse">
+              <div class="scroll-wheel"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Heartfelt Letter Section -->
+        <section id="letter">
+          <div class="container">
+            <div class="letter-paper reveal-element">
+              <div class="letter-ribbon"></div>
+              <h2 class="letter-heading">Dearest {{to_name}},</h2>
+              
+              <!-- Click Wax Seal to Reveal & Begin Animated Typing -->
+              <div class="wax-seal-container" id="wax-seal-trigger">
+                <div class="wax-seal" title="Click to break the seal and read"></div>
+              </div>
+
+              <div class="letter-body" id="letter-content" style="opacity: 0.15; pointer-events: none; transition: opacity 1s;">
+                <!-- Content will be typed programmatically when seal is broken -->
+                <span id="typing-placeholder">{{message}}</span>
+              </div>
+
+              <div class="letter-signature" style="opacity: 0;">
+                <span>With all my love and hope,</span>
+                <span class="signature-img">{{from_name}}</span>
+                <span class="signature-date">{{event_date}}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Our Story Timeline Section -->
+        <section id="timeline">
+          <div class="container">
+            <div class="section-header reveal-element">
+              <span class="section-subtitle">Our Sweet Journey</span>
+              <h2 class="section-title">The Path We Shared</h2>
+            </div>
+
+            <div class="timeline-container">
+              <div class="timeline-line"></div>
+
+              <!-- Item 1 -->
+              <div class="timeline-item reveal-element">
+                <div class="timeline-badge"></div>
+                <div class="timeline-card glass-card">
+                  <div class="timeline-date">October 14, 2024</div>
+                  <h3>The Spark</h3>
+                  <p>A simple, fleeting glance in that crowded bookstore cafe. That hello changed my entire world, and in that moment, I knew you were special.</p>
+                  <div class="timeline-media">
+                    <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=600&auto=format&fit=crop" alt="The Spark" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="timeline-item reveal-element">
+                <div class="timeline-badge"></div>
+                <div class="timeline-card glass-card">
+                  <div class="timeline-date">December 25, 2024</div>
+                  <h3>Cozy Winter Walks</h3>
+                  <p>Sharing hot cocoa, warm scarves, and freezing cold hands. The freezing wind didn't matter because of the warmth you brought to my life.</p>
+                  <div class="timeline-media">
+                    <img src="https://images.unsplash.com/photo-1482531007909-192ac913980a?q=80&w=600&auto=format&fit=crop" alt="Cozy walks" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="timeline-item reveal-element">
+                <div class="timeline-badge"></div>
+                <div class="timeline-card glass-card">
+                  <div class="timeline-date">April 05, 2025</div>
+                  <h3>Underneath the Stars</h3>
+                  <p>Whispering secret dreams until 4:00 AM on that hilltop. I promised to always protect your smile, and I hurt so deeply knowing I faltered.</p>
+                  <div class="timeline-media">
+                    <img src="https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?q=80&w=600&auto=format&fit=crop" alt="Hilltop stars" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Memory Gallery Section -->
+        <section id="gallery">
+          <div class="container">
+            <div class="section-header reveal-element">
+              <span class="section-subtitle">Cherished Times</span>
+              <h2 class="section-title">Our Captured Frames</h2>
+            </div>
+
+            <!-- Polaroid Grid Layout with rotation states -->
+            <div class="gallery-grid">
+              <div class="polaroid-card reveal-element" style="--rot: -2deg;" data-img="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=800">
+                <img class="polaroid-img" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=600" alt="Laughter" />
+                <div class="polaroid-caption">Your Pure Laughter</div>
+              </div>
+              <div class="polaroid-card reveal-element" style="--rot: 3deg;" data-img="https://images.unsplash.com/photo-1464746133101-a2c3f88e0dd9?q=80&w=800">
+                <img class="polaroid-img" src="https://images.unsplash.com/photo-1464746133101-a2c3f88e0dd9?q=80&w=600" alt="Adventures" />
+                <div class="polaroid-caption">Infinite Horizons</div>
+              </div>
+              <div class="polaroid-card reveal-element" style="--rot: -1deg;" data-img="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=800">
+                <img class="polaroid-img" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600" alt="Holding Hands" />
+                <div class="polaroid-caption">Intertwined Souls</div>
+              </div>
+              <div class="polaroid-card reveal-element" style="--rot: 4deg;" data-img="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=800">
+                <img class="polaroid-img" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=600" alt="Cozy Mornings" />
+                <div class="polaroid-caption">Serene Mornings</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Video Memories Section -->
+        <section id="videos">
+          <div class="container">
+            <div class="section-header reveal-element">
+              <span class="section-subtitle">Live Moments</span>
+              <h2 class="section-title">Cinematic Memories</h2>
+            </div>
+
+            <div class="video-grid">
+              <!-- Grid cards that support play states -->
+              <div class="video-card reveal-element" data-video="https://assets.mixkit.co/videos/preview/mixkit-holding-hands-of-a-couple-while-walking-39845-large.mp4">
+                <video src="https://assets.mixkit.co/videos/preview/mixkit-holding-hands-of-a-couple-while-walking-39845-large.mp4" loop muted playsinline></video>
+                <div class="video-overlay">
+                  <div class="video-play-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="video-card reveal-element" data-video="https://assets.mixkit.co/videos/preview/mixkit-young-couple-walking-under-the-snow-42436-large.mp4">
+                <video src="https://assets.mixkit.co/videos/preview/mixkit-young-couple-walking-under-the-snow-42436-large.mp4" loop muted playsinline></video>
+                <div class="video-overlay">
+                  <div class="video-play-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Voice Message Section -->
+        <section id="audio">
+          <div class="container">
+            <div class="section-header reveal-element">
+              <span class="section-subtitle">From the Heart</span>
+              <h2 class="section-title">A Recorded Voice Note</h2>
+            </div>
+
+            <div class="voice-wrapper reveal-element">
+              <div class="glass-card voice-card">
+                <p style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-gold); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 5px;">Listen Close</p>
+                <h3 style="font-size: 1.25rem; margin-bottom: var(--spacing-sm);">Sincere Apology Speech</h3>
+                
+                <!-- Modern Interactive Audio Visualizer Waves -->
+                <div class="voice-visualizer" id="vis-container">
+                  <div class="vis-bar" style="height: 15px"></div>
+                  <div class="vis-bar" style="height: 35px"></div>
+                  <div class="vis-bar" style="height: 48px"></div>
+                  <div class="vis-bar" style="height: 25px"></div>
+                  <div class="vis-bar" style="height: 52px"></div>
+                  <div class="vis-bar" style="height: 12px"></div>
+                  <div class="vis-bar" style="height: 33px"></div>
+                  <div class="vis-bar" style="height: 58px"></div>
+                  <div class="vis-bar" style="height: 20px"></div>
+                  <div class="vis-bar" style="height: 45px"></div>
+                  <div class="vis-bar" style="height: 15px"></div>
+                </div>
+
+                <div class="audio-controls">
+                  <button class="audio-btn" id="voice-play-toggle" title="Play Message">
+                    <svg id="voice-play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                  </button>
+                  <div class="audio-progress-container" id="voice-progress">
+                    <div class="audio-progress-bar" id="voice-progress-bar"></div>
+                  </div>
+                  <span id="voice-timer" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-muted);">00:00 / 00:48</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Things I Regret Section -->
+        <section id="regrets">
+          <div class="container">
+            <div class="section-header reveal-element">
+              <span class="section-subtitle">Self Reflection</span>
+              <h2 class="section-title">Things I Heavily Regret</h2>
+            </div>
+
+            <div class="regrets-grid">
+              <!-- Regret 1 -->
+              <div class="glass-card regret-card reveal-element">
+                <div class="regret-icon">✦</div>
+                <h3 style="font-size: 1.2rem; margin-bottom: var(--spacing-xs);">My Silent Gaps</h3>
+                <p style="font-size: 0.9rem;">Remaining quiet when you needed reassurance most. I built a temporary wall with my silence instead of talking.</p>
+              </div>
+
+              <!-- Regret 2 -->
+              <div class="glass-card regret-card reveal-element">
+                <div class="regret-icon">✦</div>
+                <h3 style="font-size: 1.2rem; margin-bottom: var(--spacing-xs);">Misunderstanding You</h3>
+                <p style="font-size: 0.9rem;">Defending myself before listening deeply to your heart. I let my ego blur how much pain you were feeling.</p>
+              </div>
+
+              <!-- Regret 3 -->
+              <div class="glass-card regret-card reveal-element">
+                <div class="regret-icon">✦</div>
+                <h3 style="font-size: 1.2rem; margin-bottom: var(--spacing-xs);">Taking Moments For Granted</h3>
+                <p style="font-size: 0.9rem;">Assuming we would always have endless time, forgetting that love requires complete daily intention and attention.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Things I Miss About You Section -->
+        <section id="miss">
+          <div class="container">
+            <div class="section-header reveal-element">
+              <span class="section-subtitle">Holding On</span>
+              <h2 class="section-title">Things I Heavily Miss</h2>
+            </div>
+
+            <div class="miss-grid">
+              <!-- Flip Card 1 -->
+              <div class="flip-card reveal-element">
+                <div class="flip-card-inner">
+                  <div class="flip-card-front">
+                    <span style="font-size: 2rem; margin-bottom: 5px;">✨</span>
+                    <h3 style="font-size: 1.15rem;">Your Genuineness</h3>
+                    <p style="font-size: 0.75rem; color: var(--color-text-muted);">Hover to read</p>
+                  </div>
+                  <div class="flip-card-back">
+                    <h3 style="font-size: 1.15rem; color: var(--color-gold); margin-bottom: 5px;">Your Beautiful Soul</h3>
+                    <p style="font-size: 0.85rem; padding: 0 10px;">The way your entire eyes light up when you speak passionately about what you love.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Flip Card 2 -->
+              <div class="flip-card reveal-element">
+                <div class="flip-card-inner">
+                  <div class="flip-card-front">
+                    <span style="font-size: 2rem; margin-bottom: 5px;">✨</span>
+                    <h3 style="font-size: 1.15rem;">Midnight Talks</h3>
+                    <p style="font-size: 0.75rem; color: var(--color-text-muted);">Hover to read</p>
+                  </div>
+                  <div class="flip-card-back">
+                    <h3 style="font-size: 1.15rem; color: var(--color-gold); margin-bottom: 5px;">Silent 4:00 AM Conversations</h3>
+                    <p style="font-size: 0.85rem; padding: 0 10px;">The comforting quietness of sharing our deepest secrets and vulnerable fears together.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Flip Card 3 -->
+              <div class="flip-card reveal-element">
+                <div class="flip-card-inner">
+                  <div class="flip-card-front">
+                    <span style="font-size: 2rem; margin-bottom: 5px;">✨</span>
+                    <h3 style="font-size: 1.15rem;">Warm Reassurance</h3>
+                    <p style="font-size: 0.75rem; color: var(--color-text-muted);">Hover to read</p>
+                  </div>
+                  <div class="flip-card-back">
+                    <h3 style="font-size: 1.15rem; color: var(--color-gold); margin-bottom: 5px;">Our Holding Hands</h3>
+                    <p style="font-size: 0.85rem; padding: 0 10px;">The immediate feeling of pure peace and absolute home whenever you held my hand tightly.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. Promise To Improve Section -->
+        <section id="promises">
+          <div class="container">
+            <div class="section-header reveal-element">
+              <span class="section-subtitle">Real Actions</span>
+              <h2 class="section-title">My Promises to You</h2>
+            </div>
+
+            <div class="promise-wrapper">
+              <div class="promise-list">
+                <!-- Promise Card 1 -->
+                <div class="glass-card promise-card reveal-element">
+                  <div class="promise-checkbox">✓</div>
+                  <div class="promise-content">
+                    <h4>Patience Over Impatience</h4>
+                    <p>I promise to listen entirely, validate your perspective first, and breathe deeply instead of reacting on pure impulse.</p>
+                  </div>
+                </div>
+
+                <!-- Promise Card 2 -->
+                <div class="glass-card promise-card reveal-element">
+                  <div class="promise-checkbox">✓</div>
+                  <div class="promise-content">
+                    <h4>Consistent Openness</h4>
+                    <p>I promise to speak with absolute clarity, sharing my feelings instead of receding into cold silence or protective walls.</p>
+                  </div>
+                </div>
+
+                <!-- Promise Card 3 -->
+                <div class="glass-card promise-card reveal-element">
+                  <div class="promise-checkbox">✓</div>
+                  <div class="promise-content">
+                    <h4>Prioritizing Us Every Day</h4>
+                    <p>I promise to actively check in on your emotional health and put your comfort and happiness first in everything I do.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. Interactive Rose Section -->
+        <section id="rose">
+          <div class="container">
+            <div class="section-header reveal-element">
+              <span class="section-subtitle">Interactive Devotion</span>
+              <h2 class="section-title">The Blooming Rose</h2>
+            </div>
+            
+            <p class="reveal-element" style="margin-bottom: var(--spacing-sm);">Tap the rose once to bloom, and tap again to send loving petals flying.</p>
+
+            <!-- Luxury SVG Rose Container -->
+            <div class="rose-container reveal-element" id="interactive-rose-trigger">
+              <svg class="rose-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Stem & Leaves -->
+                <path d="M 50,45 C 50,45 48,75 50,90" stroke="#4a5d4e" stroke-width="3" stroke-linecap="round" />
+                <path d="M 50,65 C 40,60 35,62 30,68 C 38,72 45,70 50,65 Z" fill="#4a5d4e" opacity="0.8" />
+                <path d="M 50,75 C 60,70 65,72 70,78 C 62,82 55,80 50,75 Z" fill="#4a5d4e" opacity="0.8" />
+                
+                <!-- Sepals -->
+                <path d="M 40,43 C 45,46 55,46 60,43 C 58,50 42,50 40,43 Z" fill="#324c3e" />
+                
+                <!-- Inner Blooming Petals -->
+                <path class="rose-petal petal-inner-left" d="M 44,43 C 40,32 44,22 50,30 C 48,40 46,42 44,43 Z" fill="#ca3e4e" />
+                <path class="rose-petal petal-inner-right" d="M 56,43 C 60,32 56,22 50,30 C 52,40 54,42 56,43 Z" fill="#a42635" />
+                
+                <!-- Outer Petals (Blooms on click) -->
+                <path class="rose-petal petal-outer-left" id="petal-l" d="M 50,43 C 35,42 32,30 43,26 C 46,36 48,40 50,43 Z" fill="#e05364" />
+                <path class="rose-petal petal-outer-right" id="petal-r" d="M 50,43 C 65,42 68,30 57,26 C 54,36 52,40 50,43 Z" fill="#bd3142" />
+              </svg>
+              
+              <!-- Subtle heart elements inside -->
+              <div id="rose-glow" style="position: absolute; top: 15%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; background: radial-gradient(circle, rgba(var(--color-rose-rgb), 0.6) 0%, rgba(0,0,0,0) 80%); filter: blur(4px); border-radius: 50%; opacity: 0; transition: opacity 1.5s var(--ease-out-expo);"></div>
+            </div>
+
+            <div class="rose-message" id="rose-bloom-msg">
+              "My love for you will always bloom, even in the hardest winters."
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. Surprise Gift Section -->
+        <section id="gift">
+          <div class="container">
+            <div class="section-header reveal-element">
+              <span class="section-subtitle">A Token of Love</span>
+              <h2 class="section-title">Open Your Surprise Gift</h2>
+            </div>
+
+            <div class="gift-wrapper reveal-element">
+              <!-- Premium Box container with flipping lid -->
+              <div class="gift-box-container" id="gift-box-trigger">
+                <div class="gift-lid">
+                  <!-- Lid decorative ribbon ribbon-cross -->
+                  <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 26px; height: 100%; background: #ffffff;"></div>
+                  <div style="position: absolute; top: 50%; left: 0; transform: translateY(-50%); width: 100%; height: 26px; background: #ffffff;"></div>
+                  <!-- Mini Bow representation -->
+                  <div style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 40px; height: 20px; border-radius: 50%; background: #ffffff; border: 1.5px solid var(--color-rose);"></div>
+                </div>
+                <div class="gift-box-body">
+                  <div class="gift-ribbon-v"></div>
+                  <div class="gift-ribbon-h"></div>
+                </div>
+              </div>
+
+              <!-- Invisible Revealed Content until Box clicks open -->
+              <div class="gift-reveal-content" id="gift-inner-content">
+                <div class="glass-card" style="padding: var(--spacing-md); text-align: left;">
+                  <h3 style="color: var(--color-gold); font-size: 1.3rem; margin-bottom: var(--spacing-sm); border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 5px; text-align: center;">Special Couple Coupon</h3>
+                  <p style="font-size: 0.9rem; margin-bottom: var(--spacing-sm); text-align: center; color: var(--color-text-primary);">
+                    "Valid for one cozy evening dinner, warm blankets, unlimited reassurance, and your favorite comfort movie."
+                  </p>
+                  
+                  <!-- QR Code or Playlist Link representation -->
+                  <div style="display: flex; gap: 15px; align-items: center; background: rgba(0,0,0,0.2); padding: var(--spacing-sm); border-radius: 8px;">
+                    <div style="width: 70px; height: 70px; background: #fff; padding: 4px; border-radius: 4px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
+                      <!-- Simulated QR Code SVG pattern -->
+                      <svg viewBox="0 0 100 100" style="width: 100%; height: 100%;">
+                        <rect x="10" y="10" width="25" height="25" fill="#1c1c1f"/>
+                        <rect x="15" y="15" width="15" height="15" fill="#fff"/>
+                        <rect x="65" y="10" width="25" height="25" fill="#1c1c1f"/>
+                        <rect x="70" y="15" width="15" height="15" fill="#fff"/>
+                        <rect x="10" y="65" width="25" height="25" fill="#1c1c1f"/>
+                        <rect x="15" y="70" width="15" height="15" fill="#fff"/>
+                        <rect x="45" y="45" width="15" height="15" fill="#1c1c1f"/>
+                        <rect x="75" y="75" width="15" height="15" fill="#1c1c1f"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <h4 style="font-size: 0.95rem; color: var(--color-gold);">Scan Our Playlist</h4>
+                      <p style="font-size: 0.75rem; color: var(--color-text-muted);">A collection of melodies that keep our memories warm.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12. Reasons To Forgive Me Section -->
+        <section id="forgive">
+          <div class="container">
+            <div class="section-header reveal-element">
+              <span class="section-subtitle">Rebuilding Us</span>
+              <h2 class="section-title">Reasons To Forgive Me</h2>
+            </div>
+
+            <div class="reasons-container">
+              <!-- Card 1 -->
+              <div class="glass-card reason-card reveal-element">
+                <span class="reason-num">01.</span>
+                <p style="font-size: 0.95rem;">Because we have built something too rare, honest, and precious to let go over a temporary shadow.</p>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="glass-card reason-card reveal-element">
+                <span class="reason-num">02.</span>
+                <p style="font-size: 0.95rem;">Because I am fully committed to learning, communicating better, and doing the daily emotional work required.</p>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="glass-card reason-card reveal-element">
+                <span class="reason-num">03.</span>
+                <p style="font-size: 0.95rem;">Because our happiest moments outweigh any misunderstanding, and we still have so many stories left to write.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 13. Final Message Section -->
+        <section id="final">
+          <div class="container">
+            <div class="final-content reveal-element">
+              <h2 class="final-title font-sans">Will You Forgive Me?</h2>
+              <p style="color: var(--color-text-secondary); font-size: 1.1rem; max-width: 600px; margin: 0 auto 20px;">
+                I stand here completely open, holding only my sincere love and our memories. The choice is yours, {{to_name}}.
+              </p>
+              
+              <div class="forgive-actions">
+                <button class="btn-forgive btn-forgive-yes" id="final-yes-btn">Yes, I Forgive You</button>
+                <button class="btn-forgive btn-forgive-no" id="final-no-btn">Let Me Think</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Fullscreen Lightbox Overlay Component -->
+    <div id="lightbox">
+      <div class="lightbox-content">
+        <span class="lightbox-close" id="lightbox-close-btn">&times;</span>
+        <img class="lightbox-img" id="lightbox-img-source" src="" alt="Fullscreen Memory" />
+      </div>
+    </div>
+
+    <!-- Confetti & Celebration Layer -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Core Application Entry -->
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "name": "Forever Story",
+  "product_type": "anniversary",
+  "version": "1",
+  "description": "An ultra-luxurious anniversary experience with wax-sealed letter, flip cards, interactive memory book, countdown, and a deep wine/gold palette.",
+  "colors": {
+    "background":   "#0e0a0c",
+    "surface":      "#180d12",
+    "surface_2":    "#24121a",
+    "text":         "#f5ede8",
+    "text_muted":   "#8a6e76",
+    "accent":       "#b8445a",
+    "accent_soft":  "rgba(184,68,90,0.15)",
+    "gold":         "#d4af37"
+  },
+  "fonts": {
+    "display": "Cormorant Garamond",
+    "body":    "Inter",
+    "display_google_url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
+  },
+  "gallery": {
+    "layout":     "mosaic",
+    "max_photos": 10,
+    "lightbox":   true
+  },
+  "hero": {
+    "layout":     "fullscreen-image",
+    "show_photo": true
+  },
+  "video": {
+    "label": "A cinematic memory just for you"
+  },
+  "animation": {
+    "style":       "reveal",
+    "duration_ms": 800,
+    "stagger_ms":  100
+  }
+}

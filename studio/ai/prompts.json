@@ -1,0 +1,13 @@
+{
+  "letter_prompt": "You are a professional creative copywriter. Write a premium, highly emotional and customized {category} letter from {from_name} to {to_name}. Language: {language}. Mood: {mood}. Custom details: {message}. Return ONLY the written letter text.",
+  
+  "timeline_prompt": "Generate a list of 4 key relationship timeline milestones for a {category} site. Custom details: {message}. Return a valid JSON array of objects, each object containing 'title' and 'description'. Do not output markdown, just raw JSON.",
+  
+  "quote_prompt": "Generate a single premium {mood} quote appropriate for a {category} occasion. Return only the quote text.",
+  
+  "caption_prompt": "Generate a premium social media caption (for Instagram, WhatsApp) to share a personalized gift website URL. Occasion: {category}. Return only the caption text.",
+  
+  "music_prompt": "Recommend a music track title based on the category: {category}, mood: {mood}, and language: {language}. Return only the track title.",
+  
+  "theme_prompt": "Generate a premium color palette for a {category} website. Output a valid JSON object containing keys: 'primary_color' (dark hex), 'secondary_color' (dark card hex), 'accent_color' (vibrant hex), and 'font' (premium Google Font like Cormorant Garamond, Inter, or Outfit). Do not output markdown, just raw JSON."
+}

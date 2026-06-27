@@ -1,0 +1,1086 @@
+/* ==========================================================================
+   SECTIONS STYLES (Premium Apology Template)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. HERO SECTION
+   -------------------------------------------------------------------------- */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: var(--spacing-xl) 0 var(--spacing-lg);
+  z-index: 10;
+}
+
+.hero-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 800px;
+  z-index: 2;
+}
+
+.hero-tagline {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  color: var(--color-rose);
+  margin-bottom: var(--spacing-sm);
+  text-shadow: 0 0 10px rgba(var(--color-rose-rgb), 0.15);
+}
+
+.hero-title {
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: var(--spacing-xs);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.hero-recipient {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 500;
+  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-rose) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: var(--spacing-md);
+  filter: drop-shadow(0 2px 10px rgba(var(--color-gold-rgb), 0.2));
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--color-text-secondary);
+  max-width: 600px;
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.8;
+}
+
+/* Premium Magnetic Button */
+.btn-luxury {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: 1.1rem 2.5rem;
+  background: linear-gradient(135deg, rgba(var(--color-gold-rgb), 0.1) 0%, rgba(var(--color-rose-rgb), 0.1) 100%);
+  border: 1px solid rgba(var(--color-gold-rgb), 0.3);
+  border-radius: 50px;
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  transition: all var(--transition-medium);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(5px);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-luxury::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.btn-luxury:hover::before {
+  left: 100%;
+}
+
+.btn-luxury:hover {
+  border-color: var(--color-gold);
+  background: linear-gradient(135deg, rgba(var(--color-gold-rgb), 0.18) 0%, rgba(var(--color-rose-rgb), 0.18) 100%);
+  box-shadow: 0 0 25px rgba(var(--color-gold-rgb), 0.25);
+  transform: translateY(-2px);
+}
+
+/* Animated Scroll Down Indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: var(--spacing-md);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  opacity: 0.6;
+  transition: opacity var(--transition-fast);
+}
+
+.scroll-indicator:hover {
+  opacity: 1;
+}
+
+.scroll-text {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  color: var(--color-text-muted);
+}
+
+.scroll-mouse {
+  width: 20px;
+  height: 35px;
+  border: 1.5px solid var(--color-text-muted);
+  border-radius: 20px;
+  position: relative;
+}
+
+.scroll-wheel {
+  width: 3px;
+  height: 6px;
+  background-color: var(--color-gold);
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scroll-wheel-slide 2s ease-in-out infinite;
+}
+
+@keyframes scroll-wheel-slide {
+  0% {
+    top: 6px;
+    opacity: 1;
+  }
+  50% {
+    top: 15px;
+    opacity: 0.3;
+  }
+  100% {
+    top: 6px;
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. HEARTFELT LETTER SECTION
+   -------------------------------------------------------------------------- */
+#letter {
+  padding: var(--spacing-xl) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.letter-paper {
+  background: radial-gradient(circle at 50% 50%, #fcfbf9 0%, #f5f2eb 100%);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 0 40px rgba(212, 175, 55, 0.08);
+  padding: var(--spacing-lg) var(--spacing-md);
+  max-width: 760px;
+  margin: 0 auto;
+  position: relative;
+  border: 1px solid rgba(224, 169, 109, 0.15);
+  color: #2b2b2b;
+  min-height: 500px;
+}
+
+/* Golden luxury ribbon at top-left */
+.letter-ribbon {
+  position: absolute;
+  top: -15px;
+  left: 40px;
+  width: 45px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--color-rose) 0%, #9e535e 100%);
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 50% 80%, 0% 100%);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  z-index: 2;
+}
+
+.letter-heading {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  color: #1c1c1f;
+  margin-bottom: var(--spacing-md);
+  text-align: center;
+  border-bottom: 1px dashed rgba(183, 110, 121, 0.25);
+  padding-bottom: var(--spacing-sm);
+  font-weight: 500;
+}
+
+.letter-body {
+  font-family: 'Cinzel', serif;
+  font-size: 1.15rem;
+  line-height: 1.85;
+  color: #3a3a3d;
+  margin-bottom: var(--spacing-md);
+  min-height: 200px;
+  white-space: pre-wrap;
+}
+
+.letter-signature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-top: var(--spacing-md);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.signature-img {
+  font-family: 'Cinzel', serif;
+  font-size: 1.8rem;
+  color: var(--color-rose);
+  font-style: italic;
+  margin-top: var(--spacing-xs);
+  transform: rotate(-3deg);
+  letter-spacing: 0.05em;
+}
+
+/* Wax Seal Animation component */
+.wax-seal-container {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--spacing-md);
+}
+
+.wax-seal {
+  width: 70px;
+  height: 70px;
+  background: radial-gradient(circle at 35% 35%, #ca3e4e 0%, #8b1e2a 100%);
+  border-radius: 50%;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.35), inset 0 2px 5px rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform var(--transition-medium);
+  border: 1px solid rgba(0,0,0,0.15);
+}
+
+.wax-seal:hover {
+  transform: scale(1.08) rotate(5deg);
+}
+
+.wax-seal::after {
+  content: 'S';
+  font-family: var(--font-display);
+  color: #ffb1ba;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-shadow: -1px -1px 1px #5e0d16, 1px 1px 1px rgba(255,255,255,0.15);
+}
+
+/* --------------------------------------------------------------------------
+   3. OUR STORY TIMELINE SECTION
+   -------------------------------------------------------------------------- */
+#timeline {
+  padding: var(--spacing-xl) 0;
+  position: relative;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: var(--spacing-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.section-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  letter-spacing: 0.3em;
+}
+
+.timeline-container {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, var(--color-gold) 15%, var(--color-rose) 85%, transparent);
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: var(--spacing-xl);
+  width: 50%;
+  position: relative;
+}
+
+.timeline-item:nth-child(even) {
+  align-self: flex-end;
+  margin-left: 50%;
+  justify-content: flex-start;
+}
+
+.timeline-badge {
+  position: absolute;
+  right: -8px;
+  top: 20px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-bg-dark);
+  border: 2px solid var(--color-gold);
+  z-index: 10;
+  box-shadow: 0 0 10px var(--color-gold);
+  transition: background var(--transition-fast);
+}
+
+.timeline-item:nth-child(even) .timeline-badge {
+  left: -8px;
+  right: auto;
+}
+
+.timeline-card {
+  width: 90%;
+  max-width: 440px;
+  margin-right: var(--spacing-md);
+}
+
+.timeline-item:nth-child(even) .timeline-card {
+  margin-right: 0;
+  margin-left: var(--spacing-md);
+}
+
+.timeline-date {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-gold);
+  letter-spacing: 0.1em;
+  margin-bottom: var(--spacing-xs);
+}
+
+.timeline-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-text-primary);
+}
+
+.timeline-card p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.timeline-media {
+  width: 100%;
+  height: 200px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: var(--spacing-sm);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.timeline-media img, .timeline-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.timeline-card:hover .timeline-media img {
+  transform: scale(1.05);
+}
+
+/* --------------------------------------------------------------------------
+   4. MEMORY GALLERY SECTION
+   -------------------------------------------------------------------------- */
+#gallery {
+  padding: var(--spacing-xl) 0;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+/* Classic Polaroid Style Card */
+.polaroid-card {
+  background: #fbfbfd;
+  padding: var(--spacing-sm) var(--spacing-sm) var(--spacing-md);
+  border-radius: 4px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  transform: rotate(var(--rot, 0deg));
+  transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+  cursor: pointer;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.polaroid-card:hover {
+  transform: scale(1.03) rotate(0deg) translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  z-index: 5;
+}
+
+.polaroid-img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  filter: contrast(0.95) brightness(1.02);
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+.polaroid-caption {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  color: #333;
+  text-align: center;
+  margin-top: var(--spacing-sm);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   5. VIDEO MEMORIES SECTION
+   -------------------------------------------------------------------------- */
+#videos {
+  padding: var(--spacing-xl) 0;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.video-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 16/9;
+}
+
+.video-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-medium);
+}
+
+.video-card:hover .video-overlay {
+  background: rgba(0,0,0,0.2);
+}
+
+.video-play-btn {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-bg-dark);
+  box-shadow: 0 0 20px rgba(255,255,255,0.4);
+  transition: transform var(--transition-medium);
+}
+
+.video-card:hover .video-play-btn {
+  transform: scale(1.1);
+}
+
+/* --------------------------------------------------------------------------
+   6. VOICE MESSAGE & MUSIC PLAYER SECTION
+   -------------------------------------------------------------------------- */
+#audio {
+  padding: var(--spacing-xl) 0;
+}
+
+.voice-wrapper {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.voice-card {
+  padding: var(--spacing-lg) var(--spacing-md);
+  text-align: center;
+}
+
+.voice-visualizer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  height: 60px;
+  margin: var(--spacing-md) 0;
+}
+
+.vis-bar {
+  width: 3px;
+  height: 15px;
+  background-color: var(--color-gold);
+  border-radius: 4px;
+  transition: height 0.15s ease;
+}
+
+.audio-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+.audio-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-primary);
+  transition: all var(--transition-fast);
+}
+
+.audio-btn:hover {
+  background: var(--color-gold);
+  color: var(--color-bg-dark);
+}
+
+.audio-progress-container {
+  flex-grow: 1;
+  position: relative;
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.audio-progress-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0%;
+  background: var(--color-gold);
+  border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   7. THINGS I REGRET SECTION
+   -------------------------------------------------------------------------- */
+#regrets {
+  padding: var(--spacing-xl) 0;
+}
+
+.regrets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.regret-card {
+  position: relative;
+  overflow: hidden;
+  padding: var(--spacing-md);
+}
+
+.regret-icon {
+  font-size: 2rem;
+  color: var(--color-rose);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* --------------------------------------------------------------------------
+   8. THINGS I MISS ABOUT YOU SECTION
+   -------------------------------------------------------------------------- */
+#miss {
+  padding: var(--spacing-xl) 0;
+}
+
+.miss-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--spacing-md);
+}
+
+/* Luxury 3D Flip Card */
+.flip-card {
+  background-color: transparent;
+  perspective: 1000px;
+  height: 200px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform var(--transition-slow);
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-sm);
+}
+
+.flip-card-front {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.flip-card-back {
+  background: linear-gradient(135deg, rgba(var(--color-rose-rgb), 0.2) 0%, rgba(var(--color-gold-rgb), 0.2) 100%);
+  border: 1px solid rgba(var(--color-gold-rgb), 0.3);
+  transform: rotateY(180deg);
+}
+
+/* --------------------------------------------------------------------------
+   9. PROMISE TO IMPROVE SECTION
+   -------------------------------------------------------------------------- */
+#promises {
+  padding: var(--spacing-xl) 0;
+}
+
+.promise-wrapper {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.promise-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.promise-card {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: flex-start;
+  padding: var(--spacing-md);
+}
+
+.promise-checkbox {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gold);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.promise-content h4 {
+  font-size: 1.15rem;
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   10. INTERACTIVE ROSE SECTION
+   -------------------------------------------------------------------------- */
+#rose {
+  padding: var(--spacing-xl) 0;
+  text-align: center;
+}
+
+.rose-container {
+  width: 260px;
+  height: 260px;
+  margin: var(--spacing-md) auto;
+  position: relative;
+  cursor: pointer;
+  perspective: 800px;
+}
+
+/* Luxury Interactive Rose Model SVG */
+.rose-svg {
+  width: 100%;
+  height: 100%;
+  transform-origin: center bottom;
+  transition: transform var(--transition-medium);
+}
+
+.rose-petal {
+  transform-origin: center bottom;
+  transition: transform 1.5s var(--ease-out-expo), opacity 1s var(--ease-out-expo);
+}
+
+.rose-message {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-gold);
+  margin-top: var(--spacing-md);
+  opacity: 0;
+  transform: translateY(15px);
+  transition: all var(--transition-slow);
+}
+
+.rose-message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   11. FLOATING MUSIC PLAYER
+   -------------------------------------------------------------------------- */
+.floating-music-player {
+  position: fixed;
+  bottom: var(--spacing-md);
+  right: var(--spacing-md);
+  z-index: 1000;
+  transition: transform var(--transition-medium);
+}
+
+.mini-player {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gold);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.disk-spinning {
+  animation: disk-spin 10s linear infinite;
+}
+
+@keyframes disk-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Expandable playlist popup or simple status banner */
+.player-expanded {
+  position: absolute;
+  bottom: 60px;
+  right: 0;
+  width: 280px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 16px;
+  padding: var(--spacing-sm);
+  display: none;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  transform: translateY(10px);
+  opacity: 0;
+  transition: transform var(--transition-medium), opacity var(--transition-medium);
+}
+
+.player-expanded.show {
+  display: flex;
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   12. SURPRISE GIFT SECTION
+   -------------------------------------------------------------------------- */
+#gift {
+  padding: var(--spacing-xl) 0;
+}
+
+.gift-wrapper {
+  max-width: 400px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.gift-box-container {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto var(--spacing-md);
+  position: relative;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.gift-lid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: linear-gradient(135deg, var(--color-rose) 0%, #a4515d 100%);
+  border-radius: 4px;
+  z-index: 10;
+  transition: transform var(--transition-medium);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.gift-box-body {
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+  width: 90%;
+  height: 145px;
+  background: linear-gradient(135deg, var(--color-gold) 0%, #b8864b 100%);
+  border-radius: 0 0 8px 8px;
+  z-index: 5;
+}
+
+.gift-ribbon-v {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 100%;
+  background: #f5f5f7;
+  z-index: 6;
+}
+
+.gift-ribbon-h {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 26px;
+  background: #f5f5f7;
+  z-index: 6;
+}
+
+.gift-box-container.open .gift-lid {
+  transform: translateY(-45px) rotate(-15deg);
+}
+
+.gift-reveal-content {
+  margin-top: var(--spacing-md);
+  display: none;
+  transform: scale(0.95);
+  opacity: 0;
+  transition: all var(--transition-slow);
+}
+
+.gift-reveal-content.show {
+  display: block;
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   13. REASONS TO FORGIVE ME SECTION
+   -------------------------------------------------------------------------- */
+#forgive {
+  padding: var(--spacing-xl) 0;
+}
+
+.reasons-container {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.reason-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+}
+
+.reason-num {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  color: var(--color-gold);
+  font-weight: 500;
+  width: 40px;
+}
+
+/* --------------------------------------------------------------------------
+   14. FINAL MESSAGE SECTION
+   -------------------------------------------------------------------------- */
+#final {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: var(--spacing-xl) 0;
+}
+
+.final-content {
+  z-index: 10;
+  max-width: 800px;
+}
+
+.final-title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  margin-bottom: var(--spacing-md);
+  text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+/* Fullscreen Forgive Interaction buttons */
+.forgive-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+
+.btn-forgive {
+  padding: 1rem 2.2rem;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  transition: all var(--transition-medium);
+}
+
+.btn-forgive-yes {
+  background: var(--color-gold);
+  color: var(--color-bg-dark);
+  box-shadow: 0 0 20px rgba(224, 169, 109, 0.4);
+}
+
+.btn-forgive-yes:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 35px rgba(224, 169, 109, 0.6);
+}
+
+.btn-forgive-no {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--color-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   15. LIGHTBOX OVERLAY
+   -------------------------------------------------------------------------- */
+#lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 100000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition-medium);
+}
+
+#lightbox.show {
+  display: flex;
+  opacity: 1;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 90%;
+  max-height: 80%;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   16. CONFETTI & PETAL FALL CONTAINER
+   -------------------------------------------------------------------------- */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 999999;
+}
+

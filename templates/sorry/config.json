@@ -1,0 +1,20 @@
+{
+  "from_name": "Dear",
+  "to_name": "My Love",
+  "message": "I am truly sorry for the misunderstanding. I promise to communicate better and work hard on ourselves every day.",
+  "event_date": "2026-06-27",
+  "theme": {
+    "font": "Inter",
+    "primary_color": "#0a0c14",
+    "secondary_color": "#111422",
+    "accent_color": "#c9645a"
+  },
+  "sections_visibility": {
+    "hero": true,
+    "letter": true,
+    "gallery": true,
+    "videos": true,
+    "promises": true,
+    "forgive": true
+  }
+}

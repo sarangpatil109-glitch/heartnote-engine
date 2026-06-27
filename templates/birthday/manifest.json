@@ -1,0 +1,19 @@
+{
+  "id": "birthday",
+  "name": "Golden Celebration",
+  "version": "1.0.0",
+  "author": "HeartNote Studio",
+  "category": "birthday",
+  "description": "A vibrant, cinematic birthday experience with glassmorphic cards, dynamic balloons, and interactive candle-blowing cake.",
+  "premium": true,
+  "supported_media": ["photo", "video"],
+  "tags": ["birthday", "gold", "celebration", "balloons", "cake"],
+  "thumbnail": "thumbnail.webp",
+  "preview_images": [],
+  "supported_themes": ["cute", "minimal", "luxury"],
+  "supported_music": [
+    { "name": "Happy Birthday cinematic", "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" }
+  ],
+  "required_fields": ["from_name", "to_name", "message", "event_date"],
+  "optional_fields": []
+}

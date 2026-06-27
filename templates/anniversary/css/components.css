@@ -1,0 +1,471 @@
+/* Premium Components Styles - Luxury UI Elements and Interactive States */
+
+/* 1. Glassmorphic Card Base */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid var(--glass-border);
+  border-top-color: rgba(255, 255, 255, 0.15);
+  border-left-color: rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  padding: 2.5rem;
+  transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08) 30%,
+    rgba(255, 255, 255, 0.18) 50%,
+    rgba(255, 255, 255, 0.08) 70%,
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: none;
+}
+
+.glass-card:hover::before {
+  left: 150%;
+  transition: left 1.5s var(--transition-slow);
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(212, 175, 55, 0.45);
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.7), var(--gold-glow-soft);
+}
+
+/* 2. Magnetic and Luxurious Buttons */
+.btn-luxury {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 2.25rem;
+  border-radius: 50px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-midnight);
+  background: var(--grad-gold);
+  border: 1px solid var(--color-gold);
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+  transition: transform 0.3s var(--transition-bounce), box-shadow 0.3s var(--transition-smooth);
+}
+
+.btn-luxury::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-luxury:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.45), var(--gold-glow-soft);
+}
+
+.btn-luxury:active {
+  transform: translateY(1px);
+}
+
+.btn-luxury-outline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 2.25rem;
+  border-radius: 50px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--glass-border);
+  transition: all 0.3s var(--transition-smooth);
+}
+
+.btn-luxury-outline:hover {
+  background: rgba(212, 175, 55, 0.08);
+  border-color: var(--color-gold);
+  color: var(--color-cream);
+  box-shadow: var(--gold-glow-soft);
+}
+
+/* 3. Flip Cards (Reasons I Love You) */
+.flip-card-container {
+  perspective: 1200px;
+  height: 380px;
+  cursor: pointer;
+}
+
+.flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s var(--transition-slow);
+}
+
+.flip-card-container:hover .flip-card,
+.flip-card-container.is-flipped .flip-card {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.flip-card-front {
+  background: linear-gradient(135deg, rgba(20, 15, 17, 0.85), rgba(10, 8, 9, 0.95));
+  border: 1px solid var(--glass-border);
+  color: var(--color-cream);
+}
+
+.flip-card-back {
+  background: linear-gradient(135deg, var(--color-wine-dark), rgba(10, 8, 9, 0.95));
+  border: 1px solid rgba(224, 169, 158, 0.3);
+  transform: rotateY(180deg);
+  color: var(--color-cream);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* 4. Polaroid Photo Frames */
+.polaroid-frame {
+  background: #fdfdfd;
+  padding: 1.25rem;
+  padding-bottom: 3.5rem;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+  border-radius: 4px;
+  position: relative;
+  transition: transform 0.5s var(--transition-smooth);
+  color: #2b2b2b;
+  display: inline-block;
+}
+
+.polaroid-frame img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid rgba(0,0,0,0.06);
+  background: #ececec;
+}
+
+.polaroid-frame .caption {
+  position: absolute;
+  bottom: 1rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* 5. Love Letter - Wax Sealed Envelopes */
+.envelope-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  height: 380px;
+  perspective: 1500px;
+  cursor: pointer;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #d4c3a3; /* Old paper envelope color */
+  border-radius: var(--radius-sm);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  transform-style: preserve-3d;
+  transition: transform 0.8s var(--transition-slow);
+}
+
+.envelope .flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: #c3b18f;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.5s var(--transition-smooth) 0.3s;
+  z-index: 3;
+}
+
+.envelope .pocket {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 65%;
+  background: #d9c8aa;
+  clip-path: polygon(0 100%, 0 0, 50% 45%, 100% 0, 100% 100%);
+  z-index: 2;
+  border-bottom-left-radius: var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
+}
+
+.wax-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -10px);
+  width: 55px;
+  height: 55px;
+  background: radial-gradient(#9a1d2d, #5c1d24);
+  border-radius: var(--radius-round);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  transition: all 0.4s var(--transition-bounce);
+}
+
+.wax-seal::before {
+  content: '♥';
+  color: var(--color-gold);
+  font-size: 1.6rem;
+  text-shadow: 0 -1px 1px rgba(0,0,0,0.4);
+}
+
+.envelope-wrapper.is-open .envelope .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+  transition: transform 0.5s var(--transition-smooth);
+}
+
+.envelope-wrapper.is-open .wax-seal {
+  transform: translate(-50%, -120px) scale(0);
+  opacity: 0;
+}
+
+.letter-sheet {
+  position: absolute;
+  bottom: 5%;
+  left: 5%;
+  width: 90%;
+  height: 85%;
+  background: #fdfaf2;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  border-radius: 4px;
+  padding: 2rem;
+  color: #2b2b2b;
+  z-index: 1;
+  transition: transform 0.8s var(--transition-slow) 0.4s;
+  transform: translateY(0);
+  overflow-y: auto;
+}
+
+.envelope-wrapper.is-open .letter-sheet {
+  transform: translateY(-45%) scale(1.05);
+  z-index: 5;
+}
+
+/* 6. Interactive Memory Book */
+.book-container {
+  width: 100%;
+  max-width: 800px;
+  height: 500px;
+  margin: 0 auto;
+  perspective: 2000px;
+  position: relative;
+}
+
+.book {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+}
+
+.book-page {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  top: 0;
+  right: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.8s var(--transition-slow);
+  z-index: 1;
+  cursor: pointer;
+}
+
+/* Left page is fixed, right page rotates */
+.book-page.first {
+  left: 0;
+  right: auto;
+  transform-origin: right center;
+}
+
+.page-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  padding: 2.5rem;
+  background: #faf7f0; /* Expensive paper color */
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: inset 30px 0 50px rgba(0, 0, 0, 0.08), 10px 0 20px rgba(0, 0, 0, 0.15);
+  color: #333333;
+}
+
+.page-face.back {
+  transform: rotateY(180deg);
+  box-shadow: inset -30px 0 50px rgba(0, 0, 0, 0.08), -10px 0 20px rgba(0, 0, 0, 0.15);
+}
+
+.book-page.is-flipped {
+  transform: rotateY(-180deg);
+  z-index: 5;
+}
+
+/* 7. Animated Gift Box */
+.gift-box-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+  margin: 3rem 0;
+}
+
+.gift-box {
+  width: 160px;
+  height: 160px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+  cursor: pointer;
+}
+
+.gift-box .box-lid {
+  position: absolute;
+  top: -20px;
+  left: -10px;
+  width: 180px;
+  height: 40px;
+  background: var(--color-wine);
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  z-index: 10;
+  transform-origin: bottom center;
+  transition: transform 0.6s var(--transition-bounce);
+}
+
+.gift-box .box-body {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  width: 160px;
+  height: 145px;
+  background: var(--color-wine-dark);
+  border: 2px solid var(--color-gold);
+  border-radius: 4px;
+}
+
+.gift-box .ribbon-v, .gift-box .ribbon-h {
+  position: absolute;
+  background: var(--grad-gold);
+  z-index: 2;
+}
+
+.gift-box .ribbon-v {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 25px;
+  height: 100%;
+}
+
+.gift-box .ribbon-h {
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 25px;
+}
+
+.gift-box .box-lid .ribbon-v {
+  height: 40px;
+}
+
+.gift-box .bow {
+  position: absolute;
+  top: -45px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 30px;
+  background: var(--color-gold);
+  clip-path: polygon(0 50%, 30% 0, 50% 35%, 70% 0, 100% 50%, 70% 100%, 50% 65%, 30% 100%);
+  z-index: 11;
+  transition: transform 0.5s var(--transition-bounce);
+}
+
+.gift-box:hover .box-lid {
+  transform: translateY(-15px) rotateX(-15deg);
+}
+
+.gift-box.is-opened .box-lid {
+  transform: translateY(-80px) rotateX(-110deg);
+  opacity: 0;
+}
+
+.gift-box.is-opened .bow {
+  transform: translateY(-100px) scale(0);
+  opacity: 0;
+}
+
+.gift-reward {
+  opacity: 0;
+  transform: scale(0.8) translateY(50px);
+  transition: all 0.8s var(--transition-slow);
+  pointer-events: none;
+}
+
+.gift-box-container.revealed .gift-reward {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+}

@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday, {{to_name}}!</title>
+    {{og_tags}}
+    <!-- CSS Entry -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Luxury Background Elements -->
+    <div class="ambient-bg" id="ambient-bg">
+      <div class="ambient-orb orb-1"></div>
+      <div class="ambient-orb orb-2"></div>
+      <div class="ambient-orb orb-3"></div>
+    </div>
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- 1. Luxury Loader -->
+    <div class="luxury-loader" id="luxury-loader">
+      <div class="loader-container">
+        <div class="loader-logo">
+          <span class="loader-logo-text">{{to_name}}.</span>
+        </div>
+        <div class="loader-bar-wrap">
+          <div class="loader-bar" id="loader-bar"></div>
+        </div>
+        <div class="loader-progress" id="loader-progress">0%</div>
+        <div class="loader-subtitle">Preparing Cinematic Experience</div>
+      </div>
+    </div>
+
+    <!-- 2. Hero Section -->
+    <section class="hero-section" id="hero-section">
+      <div class="hero-container">
+        <div class="hero-tagline">
+          <span class="mono-tag">A Celebration of You</span>
+        </div>
+        <h1 class="hero-title serif-display">
+          To the one who makes the<br />
+          <span>world beautiful.</span>
+        </h1>
+        <p class="hero-subtitle">
+          An immersive storytelling experience honoring your graceful presence, shared laughter, and beautiful chapters of our life.
+        </p>
+        <div class="hero-cta">
+          <button class="btn-magnetic" id="begin-btn">
+            <span class="btn-glow"></span>
+            Begin Experience
+          </button>
+        </div>
+      </div>
+
+      <!-- Scroll Down Indicator -->
+      <div class="scroll-indicator" id="scroll-indicator">
+        <span>Scroll down</span>
+        <div class="scroll-indicator-line"></div>
+      </div>
+    </section>
+
+    <!-- 3. Story Timeline Section -->
+    <section class="timeline-section" id="timeline-section">
+      <div class="section-header">
+        <span class="mono-tag">Our Chapters</span>
+        <h2 class="section-title serif-display">The Beautiful Story of Us</h2>
+      </div>
+
+      <div class="timeline-container">
+        <!-- Chapter 1 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card-wrap">
+            <div class="timeline-card glass-panel gold-border-panel mouse-glow-card">
+              <div class="timeline-img-wrap">
+                <img class="timeline-img" src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&q=80&w=800" alt="First chapter" />
+              </div>
+              <div class="timeline-date">April 14, 2021</div>
+              <h3 class="timeline-card-title serif-display">The First Sparks</h3>
+              <p class="timeline-desc">
+                The magical moment our paths crossed. It felt like a soft spring breeze of destiny, altering the course of our lives forever.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chapter 2 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card-wrap">
+            <div class="timeline-card glass-panel gold-border-panel mouse-glow-card">
+              <div class="timeline-img-wrap">
+                <img class="timeline-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=800" alt="Second chapter" />
+              </div>
+              <div class="timeline-date">August 22, 2022</div>
+              <h3 class="timeline-card-title serif-display">Golden Sunsets</h3>
+              <p class="timeline-desc">
+                Warm evening walks on the coast, sharing secrets, hopes, and promises, while the sun dipped below the ocean line.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chapter 3 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card-wrap">
+            <div class="timeline-card glass-panel gold-border-panel mouse-glow-card">
+              <div class="timeline-img-wrap">
+                <img class="timeline-img" src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&q=80&w=800" alt="Third chapter" />
+              </div>
+              <div class="timeline-date">December 25, 2023</div>
+              <h3 class="timeline-card-title serif-display">Under the Starlight</h3>
+              <p class="timeline-desc">
+                Snug fireside moments during winter nights, finding warmth in each other's smiles and standard cozy hot cocoa.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Memory Gallery Section -->
+    <section class="gallery-section" id="gallery-section">
+      <div class="section-header">
+        <span class="mono-tag">Visual Archives</span>
+        <h2 class="section-title serif-display">Captured Heartbeats</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- Item 1 -->
+        <div class="gallery-item tall mouse-glow-card">
+          <div class="gallery-img-wrap">
+            <img class="gallery-img" src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&q=80&w=800" alt="Memory 1" />
+            <div class="gallery-overlay">
+              <div class="gallery-caption">
+                <h4 class="gallery-caption-title">Dancing in Sparklers</h4>
+                <p class="gallery-caption-subtitle">Summer Night '21</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="gallery-item mouse-glow-card">
+          <div class="gallery-img-wrap">
+            <img class="gallery-img" src="https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&q=80&w=800" alt="Memory 2" />
+            <div class="gallery-overlay">
+              <div class="gallery-caption">
+                <h4 class="gallery-caption-title">Countless Starry Skies</h4>
+                <p class="gallery-caption-subtitle">Mountain Retreat '22</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="gallery-item tall mouse-glow-card">
+          <div class="gallery-img-wrap">
+            <img class="gallery-img" src="https://images.unsplash.com/photo-1471897488648-5eae4ac6686b?auto=format&fit=crop&q=80&w=800" alt="Memory 3" />
+            <div class="gallery-overlay">
+              <div class="gallery-caption">
+                <h4 class="gallery-caption-title">Quiet Coffee Dates</h4>
+                <p class="gallery-caption-subtitle">Paris Cafe '23</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Love Letter Section -->
+    <section class="love-letter-section" id="love-letter-section">
+      <div class="section-header">
+        <span class="mono-tag">A Sealed Message</span>
+        <h2 class="section-title serif-display">From My Heart</h2>
+      </div>
+
+      <div class="envelope-wrapper">
+        <!-- Physical Envelope look with Wax Seal -->
+        <div class="paper-envelope glass-panel gold-border-panel" id="paper-envelope">
+          <div class="wax-seal-container" id="wax-seal-container">
+            <div class="wax-seal" id="wax-seal">{{to_name_initial}}</div>
+            <span class="seal-hint">Tap seal to open</span>
+          </div>
+        </div>
+
+        <!-- The actual Letter on Ivory background -->
+        <div class="letter-content-panel" id="letter-content-panel">
+          <div class="letter-body" id="letter-body">{{message}}</div>
+          <div class="letter-signature" id="letter-signature" style="opacity: 0;">With endless love, {{from_name}}. {{event_date}}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Reasons I Love You Section -->
+    <section class="reasons-section" id="reasons-section">
+      <div class="section-header">
+        <span class="mono-tag">Endless Reasons</span>
+        <h2 class="section-title serif-display">Why You Are Cherished</h2>
+      </div>
+
+      <div class="reasons-grid">
+        <!-- Reason 1 -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-panel gold-border-panel">
+              <span class="reason-icon">✨</span>
+              <span class="reason-num">Reason 01</span>
+              <h3 class="reason-title serif-display">Your Radiant Joy</h3>
+            </div>
+            <div class="flip-card-back">
+              <span class="reason-icon">💖</span>
+              <p class="reason-desc">
+                The effortless way you light up any room you walk into. Your laughter is my favorite symphony, and your smile makes standard worries vanish.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reason 2 -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-panel gold-border-panel">
+              <span class="reason-icon">🌱</span>
+              <span class="reason-num">Reason 02</span>
+              <h3 class="reason-title serif-display">Your Infinite Grace</h3>
+            </div>
+            <div class="flip-card-back">
+              <span class="reason-icon">🕊️</span>
+              <p class="reason-desc">
+                Your boundless kindness and empathy toward every single soul around you. You look at the world with soft, understanding eyes.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reason 3 -->
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-panel gold-border-panel">
+              <span class="reason-icon">🌌</span>
+              <span class="reason-num">Reason 03</span>
+              <h3 class="reason-title serif-display">Your Beautiful Dreams</h3>
+            </div>
+            <div class="flip-card-back">
+              <span class="reason-icon">🚀</span>
+              <p class="reason-desc">
+                The gorgeous way you dream, create, and inspire those around you. Being with you feels like exploring a limitless sky of constellations.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Countdown Section -->
+    <section class="countdown-section" id="countdown-section">
+      <div class="section-header">
+        <span class="mono-tag">The Anticipation</span>
+        <h2 class="section-title serif-display">Counting the Seconds</h2>
+      </div>
+
+      <div class="countdown-grid">
+        <div class="countdown-block glass-panel gold-border-panel">
+          <div class="countdown-num" id="cd-days">00</div>
+          <div class="countdown-label">Days</div>
+        </div>
+        <div class="countdown-block glass-panel gold-border-panel">
+          <div class="countdown-num" id="cd-hours">00</div>
+          <div class="countdown-label">Hours</div>
+        </div>
+        <div class="countdown-block glass-panel gold-border-panel">
+          <div class="countdown-num" id="cd-mins">00</div>
+          <div class="countdown-label">Mins</div>
+        </div>
+        <div class="countdown-block glass-panel gold-border-panel">
+          <div class="countdown-num" id="cd-secs">00</div>
+          <div class="countdown-label">Secs</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Interactive Cake Section -->
+    <section class="cake-section" id="cake-section">
+      <div class="section-header">
+        <span class="mono-tag">Celebration Ritual</span>
+        <h2 class="section-title serif-display">Light the Candles</h2>
+      </div>
+
+      <div class="cake-container">
+        <!-- 3 Candles -->
+        <div class="candle-container">
+          <div class="candle">
+            <div class="flame"></div>
+          </div>
+          <div class="candle">
+            <div class="flame"></div>
+          </div>
+          <div class="candle">
+            <div class="flame"></div>
+          </div>
+        </div>
+
+        <!-- Layered Cake -->
+        <div class="cake-layer cake-layer-top"></div>
+        <div class="cake-layer cake-layer-middle"></div>
+        <div class="cake-layer cake-layer-bottom"></div>
+      </div>
+
+      <p class="cake-action-hint" id="cake-action-hint">Tap each candle to light them up!</p>
+
+      <!-- Wish box revealed on blowout -->
+      <div class="wish-reveal-box glass-panel gold-border-panel" id="wish-reveal-box">
+        <h3 class="wish-title serif-display">A Heartfelt Birthday Wish</h3>
+        <p class="wish-desc">
+          "May your days be painted with warm gold, your nights illuminated by starlight, and your life surrounded by unconditional love. Happy Birthday, {{to_name}}!"
+        </p>
+      </div>
+    </section>
+
+    <!-- 9. Floating Music Player Widget -->
+    <div class="music-player-widget glass-panel gold-border-panel" id="music-player">
+      <div class="player-header">
+        <div class="player-disc" id="player-disc">
+          <div class="disc-inner"></div>
+        </div>
+        <div class="track-info">
+          <h4 class="track-title" id="track-title">Silent Serenade</h4>
+          <span class="track-artist">Ambient Acoustic Piano</span>
+        </div>
+      </div>
+      <!-- Timeline -->
+      <div class="progress-container" id="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <!-- Controls -->
+      <div class="player-controls">
+        <button class="control-btn" id="prev-track" aria-label="Previous Track">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+        </button>
+        <button class="control-btn btn-play-pause" id="play-pause-btn" aria-label="Play or Pause">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        </button>
+        <button class="control-btn" id="next-track" aria-label="Next Track">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 10. Surprise Gift Section -->
+    <section class="gift-section" id="gift-section">
+      <div class="section-header">
+        <span class="mono-tag">A Tokens of Affection</span>
+        <h2 class="section-title serif-display">Unwrap Your Surprise</h2>
+      </div>
+
+      <!-- Gift Box -->
+      <div class="gift-box-wrapper" id="gift-box-wrapper">
+        <div class="gift-box">
+          <div class="gift-lid">
+            <div class="gift-ribbon-vertical"></div>
+          </div>
+          <div class="gift-body">
+            <div class="gift-ribbon-vertical"></div>
+            <div class="gift-ribbon-horizontal"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Surprise revealed container -->
+      <div class="gift-reveal-content glass-panel gold-border-panel" id="gift-reveal-content">
+        <h3 class="gift-reveal-title serif-display">Secret Gift Unveiled!</h3>
+        <img class="gift-reveal-img" src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&q=80&w=800" alt="Surprise Ticket" />
+        <p class="gift-reveal-desc">
+          "Pack your bags! You are cordially invited to a surprise weekend getaway at the coastal shores. Let's make endless memories under the sea breeze!"
+        </p>
+      </div>
+    </section>
+
+    <!-- 11. Video Message Section -->
+    <section class="video-section" id="video-section">
+      <div class="section-header">
+        <span class="mono-tag">Cinematic Memoir</span>
+        <h2 class="section-title serif-display">A Visual Message</h2>
+      </div>
+
+      <!-- Luxury Interactive Player Block -->
+      <div class="video-card-wrap">
+        <img class="video-placeholder-img" src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&q=80&w=1000" alt="Video cover" />
+        <div class="video-play-overlay">
+          <div class="video-play-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          </div>
+          <span class="video-play-title">Play Birthday Film</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Voice Message Section -->
+    <section class="voice-section" id="voice-section">
+      <div class="section-header">
+        <span class="mono-tag">Spoken Whispers</span>
+        <h2 class="section-title serif-display">Hear My Voice</h2>
+      </div>
+
+      <div class="voice-card glass-panel gold-border-panel">
+        <p class="timeline-desc" style="font-style: italic;">
+          "Press play to hear a special audio note compiled just for you..."
+        </p>
+
+        <div class="voice-player-wrap">
+          <button class="voice-play-btn-circle" id="voice-play-btn" aria-label="Play Voice Memo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          </button>
+
+          <!-- Waveforms -->
+          <div class="voice-waves-container" id="voice-waves">
+            <div class="voice-wave-bar" style="height: 12px;"></div>
+            <div class="voice-wave-bar" style="height: 24px;"></div>
+            <div class="voice-wave-bar" style="height: 18px;"></div>
+            <div class="voice-wave-bar" style="height: 40px;"></div>
+            <div class="voice-wave-bar" style="height: 30px;"></div>
+            <div class="voice-wave-bar" style="height: 15px;"></div>
+            <div class="voice-wave-bar" style="height: 22px;"></div>
+            <div class="voice-wave-bar" style="height: 38px;"></div>
+            <div class="voice-wave-bar" style="height: 10px;"></div>
+            <div class="voice-wave-bar" style="height: 25px;"></div>
+            <div class="voice-wave-bar" style="height: 14px;"></div>
+          </div>
+
+          <span class="voice-duration" id="voice-duration">0:42</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. Friend Wishes Section (Carousel) -->
+    <section class="wishes-section" id="wishes-section">
+      <div class="section-header">
+        <span class="mono-tag">Warm Whispers</span>
+        <h2 class="section-title serif-display">Kind Words from Friends</h2>
+      </div>
+
+      <div class="wishes-carousel-wrap">
+        <div class="wishes-carousel" id="wishes-carousel">
+          <!-- Card 1 -->
+          <div class="wish-card glass-panel gold-border-panel">
+            <span class="wish-quote-icon">“</span>
+            <p class="wish-message">
+              "To the brightest soul I know, your laugh is magical and you bring sunshine everywhere. Wishing you the most spectacular birthday!"
+            </p>
+            <div class="wish-author">
+              <img class="wish-author-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150" alt="Amelia" />
+              <div>
+                <h4 class="wish-author-name">Amelia Vance</h4>
+                <span class="wish-author-relation">Best Friend</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="wish-card glass-panel gold-border-panel">
+            <span class="wish-quote-icon">“</span>
+            <p class="wish-message">
+              "Happy Birthday, Sophia! Thank you for always being there with cookies, coffee, and kind ears. Have a fantastic, blissful year!"
+            </p>
+            <div class="wish-author">
+              <img class="wish-author-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150" alt="Lucas" />
+              <div>
+                <h4 class="wish-author-name">Lucas Hayes</h4>
+                <span class="wish-author-relation">College Buddy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="wish-card glass-panel gold-border-panel">
+            <span class="wish-quote-icon">“</span>
+            <p class="wish-message">
+              "Sending you warm vibes and tight hugs on your birthday! You make the world a warmer place by just existing. Keep shining!"
+            </p>
+            <div class="wish-author">
+              <img class="wish-author-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150" alt="Chloe" />
+              <div>
+                <h4 class="wish-author-name">Chloe Thorne</h4>
+                <span class="wish-author-relation">Sister</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carousel Navigation -->
+      <div class="wishes-controls">
+        <button class="lightbox-nav" id="wishes-prev" style="position: static;" aria-label="Previous Wish">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button class="lightbox-nav" id="wishes-next" style="position: static;" aria-label="Next Wish">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 14. Final Birthday Wish Section -->
+    <section class="final-wish-section" id="final-wish-section">
+      <div class="final-wish-container">
+        <span class="mono-tag" style="margin-bottom: 2rem; display: inline-block;">Infinite Chapters Ahead</span>
+        <h2 class="final-wish-title serif-display">
+          Happy Birthday,<br />
+          <span>{{to_name}}.</span>
+        </h2>
+        <p class="final-wish-desc">
+          "May this new year of your beautiful life bring you deeper joy, absolute serenity, and endless magical nights under stargazing skies."
+        </p>
+        <div class="final-footer">
+          Made with unconditional love • From {{from_name}}
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close Lightbox">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous Image">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="lightbox-content">
+        <img class="lightbox-img" id="lightbox-img" src="" alt="Zoomed view" />
+        <h4 class="lightbox-title" id="lightbox-title"></h4>
+        <p class="lightbox-subtitle" id="lightbox-subtitle"></p>
+      </div>
+      <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next Image">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <!-- JS Entry Module -->
+    <script src="script.js"></script>
+  </body>
+</html>

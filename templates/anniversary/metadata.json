@@ -1,0 +1,8 @@
+{
+  "name": "Premium Anniversary Template",
+  "description": "An elite, ultra-luxurious cinematic love story template celebrating a couple's journey with interactive memories, custom count-downs, animations, and high-fidelity audio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

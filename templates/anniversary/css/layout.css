@@ -1,0 +1,133 @@
+/* Layout Styles - Containers, Grids, Spacing and Core Layout Structures */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+}
+
+/* Sections - Fullscreen or Premium Margins */
+section {
+  position: relative;
+  padding: var(--section-padding);
+  width: 100%;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: var(--section-padding-mobile);
+  }
+}
+
+/* Flex and Grid Utilities */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+@media (max-width: 992px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Luxury Divider Elements */
+.luxury-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2.5rem 0;
+}
+
+.luxury-divider::before,
+.luxury-divider::after {
+  content: '';
+  height: 1px;
+  width: 80px;
+  background: linear-gradient(to var(--direction, right), transparent, var(--color-gold), transparent);
+}
+
+.luxury-divider::before {
+  --direction: left;
+}
+
+.luxury-divider::after {
+  --direction: right;
+}
+
+.luxury-divider svg {
+  color: var(--color-gold);
+  filter: drop-shadow(0 0 5px var(--color-gold));
+  width: 18px;
+  height: 18px;
+}
+
+/* Section Header Structure */
+.section-header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.section-header .subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--color-gold);
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.section-header .title {
+  font-size: 3.5rem;
+  font-family: var(--font-serif);
+  color: var(--color-cream);
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+@media (max-width: 768px) {
+  .section-header {
+    margin-bottom: 3.5rem;
+  }
+  .section-header .title {
+    font-size: 2.5rem;
+  }
+}

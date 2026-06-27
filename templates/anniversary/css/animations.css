@@ -1,0 +1,182 @@
+/* Animations Styles - Custom Keyframes, Transitions and Cinematic Effects */
+
+/* 1. Slow Aurora Gradient Drift */
+@keyframes auroraMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-aurora {
+  background-size: 200% 200%;
+  animation: auroraMove 25s ease infinite;
+}
+
+/* 2. Floating Hearts & Particles */
+@keyframes driftUp {
+  0% {
+    transform: translateY(110vh) translateX(0) scale(0.5);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.6;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-10vh) translateX(var(--drift-x, 40px)) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.floating-particle {
+  position: absolute;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  animation: driftUp var(--drift-duration, 15s) linear infinite;
+  animation-delay: var(--drift-delay, 0s);
+  left: var(--drift-left, 10%);
+}
+
+/* 3. Floating Fireflies (Gentle hovering) */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.2;
+  }
+  33% {
+    transform: translateY(-30px) translateX(25px);
+    opacity: 0.9;
+  }
+  66% {
+    transform: translateY(15px) translateX(-40px);
+    opacity: 0.4;
+  }
+}
+
+.firefly {
+  position: absolute;
+  width: var(--firefly-size, 4px);
+  height: var(--firefly-size, 4px);
+  background: var(--color-gold-light);
+  border-radius: var(--radius-round);
+  box-shadow: 0 0 10px var(--color-gold), 0 0 20px var(--color-gold);
+  pointer-events: none;
+  animation: floatGentle var(--firefly-duration, 12s) ease-in-out infinite;
+  animation-delay: var(--firefly-delay, 0s);
+  left: var(--firefly-left, 15%);
+  top: var(--firefly-top, 20%);
+}
+
+/* 4. Scroll Reveal Keyframe Classes */
+@keyframes revealFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s var(--transition-slow), transform 1s var(--transition-slow);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 5. Pulsing Gold Wave */
+@keyframes goldPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(212, 175, 55, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+  }
+}
+
+.pulse-gold {
+  animation: goldPulse 2s infinite;
+}
+
+/* 6. Rotating Music Vinyl */
+@keyframes vinylRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.rotate-vinyl {
+  animation: vinylRotate 12s linear infinite;
+}
+
+.rotate-vinyl.paused {
+  animation-play-state: paused;
+}
+
+/* 7. Typing Cursor animation */
+@keyframes blinkCursor {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.typing-cursor::after {
+  content: '|';
+  color: var(--color-gold);
+  animation: blinkCursor 0.8s infinite;
+  margin-left: 2px;
+}
+
+/* 8. Equalizer bar animations */
+@keyframes barGrow {
+  0%, 100% {
+    transform: scaleY(0.15);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.equalizer-bar {
+  transform-origin: bottom center;
+  animation: barGrow var(--anim-duration, 1.2s) ease-in-out infinite;
+  animation-delay: var(--anim-delay, 0s);
+}
+
+/* 9. Glowing Gold Text pulse */
+@keyframes glowText {
+  0%, 100% {
+    filter: drop-shadow(0 0 2px rgba(212, 175, 55, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.7));
+  }
+}
+
+.glow-text {
+  animation: glowText 4s ease-in-out infinite;
+}

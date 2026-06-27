@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HeartNote Studio — Admin Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="studio.css">
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="studio-body">
+
+  <div class="studio-wrapper">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar-panel">
+      <div class="brand-header">
+        <div class="brand-logo-wrap">
+          <i data-lucide="sparkles"></i>
+        </div>
+        <div class="brand-info">
+          <h2>HeartNote</h2>
+          <span>STUDIO v1.0</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="dashboard">
+          <i data-lucide="layout-dashboard"></i> Dashboard
+        </button>
+        <button class="nav-item" data-tab="orders">
+          <i data-lucide="shopping-cart"></i> Orders
+        </button>
+        <button class="nav-item" data-tab="templates">
+          <i data-lucide="layers"></i> Templates
+        </button>
+        <button class="nav-item" data-tab="marketplace">
+          <i data-lucide="store"></i> Marketplace
+        </button>
+        <button class="nav-item" data-tab="studio">
+          <i data-lucide="wand-2"></i> Studio Builder
+        </button>
+        <button class="nav-item" data-tab="generated">
+          <i data-lucide="globe"></i> Generated Sites
+        </button>
+        <button class="nav-item" data-tab="settings">
+          <i data-lucide="settings"></i> Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-profile">
+          <div class="avatar">AD</div>
+          <div class="admin-details">
+            <h3>Administrator</h3>
+            <span>Super Admin</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT PORT -->
+    <main class="main-port">
+      
+      <!-- TAB: DASHBOARD -->
+      <section class="tab-panel active" id="tab-dashboard">
+        <header class="tab-header">
+          <div class="header-title-box">
+            <h1>Studio Dashboard</h1>
+            <p>Real-time analytics and platform performance metrics</p>
+          </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+          <div class="glass-card stat-card">
+            <div class="stat-header">
+              <span>Total Orders</span>
+              <div class="stat-icon-wrap blue"><i data-lucide="shopping-bag"></i></div>
+            </div>
+            <h2 id="stat-total-orders">0</h2>
+            <p class="stat-trend"><i data-lucide="trending-up"></i> +12.4% vs last week</p>
+          </div>
+
+          <div class="glass-card stat-card">
+            <div class="stat-header">
+              <span>Today's Orders</span>
+              <div class="stat-icon-wrap purple"><i data-lucide="clock"></i></div>
+            </div>
+            <h2 id="stat-today-orders">0</h2>
+            <p class="stat-trend">Fresh customer customization forms</p>
+          </div>
+
+          <div class="glass-card stat-card">
+            <div class="stat-header">
+              <span>Revenue</span>
+              <div class="stat-icon-wrap green"><i data-lucide="indian-rupee"></i></div>
+            </div>
+            <h2 id="stat-revenue">₹0</h2>
+            <p class="stat-trend"><i data-lucide="trending-up"></i> Authoritative completed payments</p>
+          </div>
+
+          <div class="glass-card stat-card">
+            <div class="stat-header">
+              <span>Generated Websites</span>
+              <div class="stat-icon-wrap gold"><i data-lucide="globe-2"></i></div>
+            </div>
+            <h2 id="stat-websites">0</h2>
+            <p class="stat-trend">Live on private/public storage CDN</p>
+          </div>
+        </div>
+
+        <!-- Activity & Queue -->
+        <div class="dashboard-rows">
+          <div class="glass-card row-card">
+            <h3>Recent Activity Logs</h3>
+            <div class="log-list" id="recent-logs">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: ORDERS -->
+      <section class="tab-panel" id="tab-orders">
+        <header class="tab-header">
+          <div class="header-title-box">
+            <h1>Platform Orders</h1>
+            <p>Search, filter, and compile customer-submitted site orders</p>
+          </div>
+        </header>
+
+        <div class="glass-card table-card">
+          <div class="table-actions">
+            <input type="text" class="search-input" id="order-search" placeholder="Search customer, ID, occasion...">
+            <div class="filter-actions">
+              <select class="filter-select" id="order-filter-status">
+                <option value="">All Statuses</option>
+                <option value="live">Live</option>
+                <option value="paid">Paid</option>
+                <option value="created">Created</option>
+                <option value="failed">Failed</option>
+              </select>
+            </div>
+          </div>
+
+          <table class="studio-table" id="orders-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Recipient</th>
+                <th>Occasion</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orders-list">
+              <!-- Dynamically loaded -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB: TEMPLATES -->
+      <section class="tab-panel" id="tab-templates">
+        <header class="tab-header">
+          <div class="header-title-box">
+            <h1>Template Manager</h1>
+            <p>View, create, and manage customizable templates</p>
+          </div>
+        </header>
+
+        <div class="templates-grid" id="templates-list-grid">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- TAB: MARKETPLACE -->
+      <section class="tab-panel" id="tab-marketplace">
+        <header class="tab-header" style="display: flex; justify-content: space-between; align-items: center;">
+          <div class="header-title-box">
+            <h1>Template Marketplace</h1>
+            <p>Browse, install, toggle, or import premium personalized templates</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn-luxury-generate" style="width: auto; padding: 0.65rem 1.25rem;" onclick="document.getElementById('zip-import-input').click()">
+              <i data-lucide="cloud-upload"></i> Import Template ZIP
+            </button>
+            <input type="file" id="zip-import-input" accept=".zip" class="hide">
+          </div>
+        </header>
+
+        <div class="glass-card" style="margin-bottom: 2rem; padding: 1rem 1.5rem;">
+          <div class="table-actions" style="border: none; padding: 0; display: flex; gap: 1rem;">
+            <input type="text" class="search-input" id="market-search" placeholder="Search templates..." style="flex: 1;">
+            <div class="filter-actions" style="display: flex; gap: 0.75rem;">
+              <select class="filter-select" id="market-filter-category">
+                <option value="">All Categories</option>
+                <option value="birthday">Birthday</option>
+                <option value="anniversary">Anniversary</option>
+                <option value="sorry">Sorry (Apology)</option>
+              </select>
+              <select class="filter-select" id="market-filter-premium">
+                <option value="">All Tiers</option>
+                <option value="free">Free</option>
+                <option value="premium">Premium Only</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="templates-grid" id="marketplace-grid">
+          <!-- Populated by script -->
+        </div>
+      </section>
+
+      <!-- TAB: STUDIO -->
+      <section class="tab-panel" id="tab-studio">
+        <header class="tab-header">
+          <div class="header-title-box">
+            <h1>AI Website Builder</h1>
+            <p>Assemble, customize, and compile premium websites live</p>
+          </div>
+        </header>
+
+        <div class="studio-workspace">
+          
+          <!-- LEFT FORM PANEL -->
+          <div class="workspace-form glass-card">
+            
+            <!-- Category Step -->
+            <div class="step-card" id="studio-step-1">
+              <h3><span>1</span> Select Occasion</h3>
+              <div class="occasions-select-wrap">
+                <select class="form-control" id="studio-category">
+                  <option value="">Choose Category</option>
+                  <option value="birthday">Birthday</option>
+                  <option value="anniversary">Anniversary</option>
+                  <option value="sorry">Apology (Sorry)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Template Step -->
+            <div class="step-card hide" id="studio-step-2">
+              <h3><span>2</span> Select Template</h3>
+              <div class="templates-cards-grid" id="studio-template-cards">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+
+            <!-- Details Form Step -->
+            <div class="step-card hide" id="studio-step-3">
+              <h3><span>3</span> Customize Details</h3>
+              <form id="studio-details-form" class="studio-form-grid">
+                <!-- Dynamically compiled fields based on schema.json -->
+              </form>
+            </div>
+
+            <!-- Media Upload Step -->
+            <div class="step-card hide" id="studio-step-4">
+              <h3><span>4</span> Media Assets</h3>
+              <div class="drag-upload-box" id="drag-zone">
+                <i data-lucide="cloud-upload"></i>
+                <p>Drag & Drop images or videos here</p>
+                <span>or click to browse from files</span>
+                <input type="file" id="media-file-input" multiple accept="image/*,video/*" class="hide">
+              </div>
+              
+              <div class="media-preview-list" id="media-previews">
+                <!-- Live previews with reordering support -->
+              </div>
+            </div>
+
+            <!-- Compile Action -->
+            <div class="step-card hide" id="studio-step-5">
+              <h3><span>5</span> Generate Website</h3>
+              <button class="btn- luxury-generate" id="btn-studio-generate">
+                <i data-lucide="sparkles"></i> Generate Website
+              </button>
+
+              <div class="generation-status-box hide" id="studio-status-box">
+                <div class="status-header">
+                  <span id="studio-status-text">Compiling assets...</span>
+                  <span id="studio-timer">0.0s</span>
+                </div>
+                <div class="status-progress-track">
+                  <div class="status-progress-bar" id="studio-progress-bar"></div>
+                </div>
+                <div class="status-logs-box" id="studio-logs">
+                  <!-- Live compilation stdout logs -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT PREVIEW PANEL -->
+          <div class="workspace-preview glass-card">
+            <div class="preview-header">
+              <div class="preview-title">
+                <i data-lucide="eye"></i> Live Sandbox
+              </div>
+              <div class="preview-layout-switch">
+                <button class="layout-btn active" data-layout="desktop" title="Desktop View">
+                  <i data-lucide="laptop"></i>
+                </button>
+                <button class="layout-btn" data-layout="tablet" title="Tablet View">
+                  <i data-lucide="tablet"></i>
+                </button>
+                <button class="layout-btn" data-layout="mobile" title="Mobile View">
+                  <i data-lucide="smartphone"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="preview-viewport-container">
+              <div class="preview-viewport desktop" id="preview-frame-wrap">
+                <!-- Sandbox frame -->
+                <iframe id="preview-iframe" src="about:blank"></iframe>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB: GENERATED SITES -->
+      <section class="tab-panel" id="tab-generated">
+        <header class="tab-header">
+          <div class="header-title-box">
+            <h1>Generated Websites</h1>
+            <p>View, duplicate, or delete compiled live websites</p>
+          </div>
+        </header>
+
+        <div class="glass-card table-card">
+          <table class="studio-table" id="sites-table">
+            <thead>
+              <tr>
+                <th>Site ID</th>
+                <th>Order ID</th>
+                <th>Public URL</th>
+                <th>Generated At</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="sites-list">
+              <!-- Dynamically loaded -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB: SETTINGS -->
+      <section class="tab-panel" id="tab-settings">
+        <header class="tab-header">
+          <div class="header-title-box">
+            <h1>Studio Settings</h1>
+            <p>Configure database clients, default configurations, and API keys</p>
+          </div>
+        </header>
+
+        <div class="glass-card settings-card">
+          <form class="settings-form" onsubmit="event.preventDefault()">
+            <div class="form-group">
+              <label>Supabase Bucket (Uploads)</label>
+              <input type="text" class="form-control" value="heartnote-uploads" readonly>
+            </div>
+            <div class="form-group">
+              <label>Supabase Bucket (Sites)</label>
+              <input type="text" class="form-control" value="heartnote-sites" readonly>
+            </div>
+            <div class="form-group">
+              <label>Default Domain</label>
+              <input type="text" class="form-control" value="http://localhost:3000" readonly>
+            </div>
+            <div class="form-group">
+              <label>Cashfree Mode</label>
+              <input type="text" class="form-control" value="sandbox" readonly>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

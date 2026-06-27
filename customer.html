@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HeartNote — Customer Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="studio.css">
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="studio-body">
+
+  <!-- LOGIN SCREEN OVERLAY -->
+  <div class="login-overlay" id="login-screen">
+    <div class="glass-card login-card" style="width: 380px; text-align: center; display: flex; flex-direction: column; gap: 1.5rem; border: 1px solid var(--border-glow); box-shadow: 0 24px 64px rgba(0,0,0,0.5);">
+      <div class="brand-logo-wrap" style="margin: 0 auto;">
+        <i data-lucide="sparkles"></i>
+      </div>
+      <div>
+        <h2 style="font-family: var(--font-display); margin-bottom: 0.25rem;">Customer Portal</h2>
+        <p style="color: var(--text-muted); font-size: 0.88rem;">Manage your purchased premium websites</p>
+      </div>
+      <div class="form-group" style="text-align: left;">
+        <label>Your Email Address</label>
+        <input type="email" class="form-control" id="login-email" placeholder="customer@example.com">
+      </div>
+      <button class="btn-luxury-generate" id="btn-login">
+        Access Portal <i data-lucide="arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- PORTAL WRAPPER (HIDDEN UNTIL LOGIN) -->
+  <div class="studio-wrapper hide" id="portal-workspace">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar-panel">
+      <div class="brand-header">
+        <div class="brand-logo-wrap">
+          <i data-lucide="sparkles"></i>
+        </div>
+        <div class="brand-info">
+          <h2>HeartNote</h2>
+          <span>PORTAL</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="cust-dashboard">
+          <i data-lucide="layout-dashboard"></i> Dashboard
+        </button>
+        <button class="nav-item" data-tab="cust-websites">
+          <i data-lucide="globe"></i> My Websites
+        </button>
+        <button class="nav-item" data-tab="cust-history">
+          <i data-lucide="shopping-bag"></i> Order History
+        </button>
+        <button class="nav-item" data-tab="cust-profile">
+          <i data-lucide="user"></i> My Profile
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" id="btn-logout" style="color: #ff6384; border-top: 1px solid var(--border-light); padding-top: 1.25rem;">
+          <i data-lucide="log-out"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN PORT -->
+    <main class="main-port">
+      
+      <!-- TAB: DASHBOARD -->
+      <section class="tab-panel active" id="tab-cust-dashboard">
+        <header class="tab-header">
+          <div class="header-title-box">
+            <h1>Welcome Back, <span id="client-name">Guest</span></h1>
+            <p>Monitor your active sites, views, and expiry details</p>
+          </div>
+        </header>
+
+        <div class="stats-grid">
+          <div class="glass-card stat-card">
+            <div class="stat-header">
+              <span>My Active Websites</span>
+              <div class="stat-icon-wrap blue"><i data-lucide="globe-2"></i></div>
+            </div>
+            <h2 id="cust-stat-websites">0</h2>
+            <p class="stat-trend">Live online premium sites</p>
+          </div>
+
+          <div class="glass-card stat-card">
+            <div class="stat-header">
+              <span>Total Views</span>
+              <div class="stat-icon-wrap purple"><i data-lucide="eye"></i></div>
+            </div>
+            <h2>124</h2>
+            <p class="stat-trend">Unique visits to your gifts</p>
+          </div>
+
+          <div class="glass-card stat-card">
+            <div class="stat-header">
+              <span>Storage Used</span>
+              <div class="stat-icon-wrap green"><i data-lucide="database"></i></div>
+            </div>
+            <h2>14.2 MB</h2>
+            <p class="stat-trend">Optimized photo/video assets</p>
+          </div>
+
+          <div class="glass-card stat-card">
+            <div class="stat-header">
+              <span>Next Expiry</span>
+              <div class="stat-icon-wrap gold"><i data-lucide="calendar"></i></div>
+            </div>
+            <h2>342 days</h2>
+            <p class="stat-trend">Active plan duration</p>
+          </div>
+        </div>
+
+        <div class="dashboard-rows">
+          <div class="glass-card row-card">
+            <h3>Recent Website Activity</h3>
+            <div class="log-list" id="cust-recent-logs">
+              <!-- Render details dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: MY WEBSITES -->
+      <section class="tab-panel" id="tab-cust-websites">
+        <header class="tab-header">
+          <div class="header-title-box">
+            <h1>My Personalized Websites</h1>
+            <p>Edit details, replace assets, regenerate, or share your pages</p>
+          </div>
+        </header>
+
+        <div class="templates-grid" id="cust-websites-list">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <!-- HIDDEN EDITOR WORKSPACE PANEL -->
+        <div class="studio-workspace hide" id="cust-editor-workspace" style="margin-top: 2rem; border-top: 1px solid var(--border-light); padding-top: 2rem;">
+          
+          <div class="workspace-form glass-card">
+            <div class="step-card">
+              <h3 style="display: flex; justify-content: space-between; align-items: center;">
+                <span>✏️</span> Edit Website Details
+                <button class="btn-luxury-action" id="btn-close-editor">Cancel</button>
+              </h3>
+              
+              <form id="cust-edit-form" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
+                <div class="form-group">
+                  <label>Apology Message / Personal Wishes</label>
+                  <textarea class="form-control" name="custom_message" id="edit-message"></textarea>
+                  <button type="button" class="btn-luxury-action" id="btn-ai-personalize" style="margin-top: 0.5rem;">
+                    <i data-lucide="sparkles"></i> Auto-Write with AI
+                  </button>
+                </div>
+                <div class="form-group">
+                  <label>Event / Anniversary Date</label>
+                  <input type="date" class="form-control" name="event_date" id="edit-date">
+                </div>
+              </form>
+            </div>
+
+            <!-- Media Upload Step -->
+            <div class="step-card">
+              <h3><span>📷</span> Update Media Assets</h3>
+              <div class="drag-upload-box" id="cust-drag-zone" style="padding: 1.5rem;">
+                <i data-lucide="cloud-upload" style="width: 36px; height: 36px;"></i>
+                <p>Drag & Drop new images or videos</p>
+                <input type="file" id="cust-media-input" multiple accept="image/*,video/*" class="hide">
+              </div>
+              <div class="media-preview-list" id="cust-media-previews"></div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="step-card">
+              <button class="btn-luxury-generate" id="btn-cust-save">
+                <i data-lucide="sparkles"></i> Save & Regenerate Live
+              </button>
+              <div class="generation-status-box hide" id="cust-status-box">
+                <div class="status-header">
+                  <span id="cust-status-text">Uploading files...</span>
+                </div>
+                <div class="status-progress-track">
+                  <div class="status-progress-bar" id="cust-progress-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preview Frame -->
+          <div class="workspace-preview glass-card">
+            <div class="preview-header">
+              <div class="preview-title"><i data-lucide="eye"></i> Live Sandbox</div>
+              <div class="preview-layout-switch">
+                <button class="layout-btn active" data-layout="desktop"><i data-lucide="laptop"></i></button>
+                <button class="layout-btn" data-layout="tablet"><i data-lucide="tablet"></i></button>
+                <button class="layout-btn" data-layout="mobile"><i data-lucide="smartphone"></i></button>
+              </div>
+            </div>
+            <div class="preview-viewport-container">
+              <div class="preview-viewport desktop" id="cust-frame-wrap">
+                <iframe id="cust-preview-iframe" src="about:blank"></iframe>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB: ORDER HISTORY -->
+      <section class="tab-panel" id="tab-cust-history">
+        <header class="tab-header">
+          <div class="header-title-box">
+            <h1>Transaction History</h1>
+            <p>Invoice metadata, transaction details, and price paid</p>
+          </div>
+        </header>
+
+        <div class="glass-card table-card">
+          <table class="studio-table" id="cust-history-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Purchase Date</th>
+                <th>Payment Amount</th>
+                <th>Gateway Status</th>
+                <th>Website Status</th>
+              </tr>
+            </thead>
+            <tbody id="cust-history-list">
+              <!-- Loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB: PROFILE -->
+      <section class="tab-panel" id="tab-cust-profile">
+        <header class="tab-header">
+          <div class="header-title-box">
+            <h1>My Profile Settings</h1>
+            <p>Personal credentials and total customized sites overview</p>
+          </div>
+        </header>
+
+        <div class="glass-card settings-card">
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label>Full Name</label>
+            <input type="text" class="form-control" id="profile-name" value="Customer" readonly>
+          </div>
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label>Registered Email</label>
+            <input type="email" class="form-control" id="profile-email" value="" readonly>
+          </div>
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label>Phone Number</label>
+            <input type="text" class="form-control" id="profile-phone" value="" readonly>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

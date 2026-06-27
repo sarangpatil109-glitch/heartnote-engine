@@ -1,0 +1,38 @@
+{
+  "id": "sorry",
+  "name": "Midnight Apology",
+  "category": "sorry",
+  "version": "1.0.0",
+  "supported_media": {
+    "photos": { "min": 1, "max": 10 },
+    "videos": { "min": 0, "max": 2 }
+  },
+  "fields": [
+    { "name": "from_name", "label": "From Name", "type": "text", "required": true },
+    { "name": "to_name", "label": "To Name", "type": "text", "required": true },
+    { "name": "message", "label": "Apology Letter", "type": "textarea", "required": true },
+    { "name": "event_date", "label": "Anniversary Date", "type": "date", "required": false }
+  ],
+  "theme": {
+    "fonts": ["Cormorant Garamond", "Inter"],
+    "colors": {
+      "background": "#0a0c14",
+      "surface": "#111422",
+      "accent": "#c9645a",
+      "text": "#ede8df",
+      "gold": "#c9a96e"
+    },
+    "animations": {
+      "style": "fade-up",
+      "duration_ms": 700
+    }
+  },
+  "sections": [
+    { "id": "hero", "name": "Apology Hero", "optional": false },
+    { "id": "letter", "name": "Love Letter", "optional": false },
+    { "id": "gallery", "name": "Memory Gallery", "optional": true },
+    { "id": "videos", "name": "Cinematic Memories", "optional": true },
+    { "id": "promises", "name": "Promises to Improve", "optional": true },
+    { "id": "forgive", "name": "Reasons to Forgive", "optional": true }
+  ]
+}

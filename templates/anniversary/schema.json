@@ -1,0 +1,39 @@
+{
+  "id": "anniversary",
+  "name": "Forever Story",
+  "category": "anniversary",
+  "version": "1.0.0",
+  "supported_media": {
+    "photos": { "min": 1, "max": 10 },
+    "videos": { "min": 0, "max": 2 }
+  },
+  "fields": [
+    { "name": "from_name", "label": "From Name", "type": "text", "required": true },
+    { "name": "to_name", "label": "To Name", "type": "text", "required": true },
+    { "name": "message", "label": "Love Message", "type": "textarea", "required": true },
+    { "name": "event_date", "label": "Anniversary Date", "type": "date", "required": true }
+  ],
+  "theme": {
+    "fonts": ["Cormorant Garamond", "Inter"],
+    "colors": {
+      "background": "#0e0a0c",
+      "surface": "#180d12",
+      "accent": "#b8445a",
+      "text": "#f5ede8",
+      "gold": "#d4af37"
+    },
+    "animations": {
+      "style": "reveal",
+      "duration_ms": 800
+    }
+  },
+  "sections": [
+    { "id": "hero", "name": "Hero Cover", "optional": false },
+    { "id": "story", "name": "Love Story Letter", "optional": false },
+    { "id": "timeline", "name": "Relationship Timeline", "optional": true },
+    { "id": "gallery", "name": "Featured Memory", "optional": true },
+    { "id": "mosaic", "name": "Memory Mosaic", "optional": true },
+    { "id": "video", "name": "Cinematic Message", "optional": true },
+    { "id": "forever", "name": "Forever Love Notes", "optional": false }
+  ]
+}

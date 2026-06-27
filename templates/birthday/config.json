@@ -1,0 +1,20 @@
+{
+  "from_name": "Dear Friend",
+  "to_name": "Birthday Star",
+  "message": "Happy birthday! Wishing you a year filled with magic, happiness, and beautiful dreams come true.",
+  "event_date": "2026-06-27",
+  "theme": {
+    "font": "Playfair Display",
+    "primary_color": "#0d0d12",
+    "secondary_color": "#141420",
+    "accent_color": "#c778dd"
+  },
+  "sections_visibility": {
+    "hero": true,
+    "letter": true,
+    "countdown": true,
+    "gallery": true,
+    "video": true,
+    "cake": true
+  }
+}

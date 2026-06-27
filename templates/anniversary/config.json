@@ -1,0 +1,21 @@
+{
+  "from_name": "Dear",
+  "to_name": "My Love",
+  "message": "Happy anniversary! Celebrating our beautiful journey of love, laughter, and forever together.",
+  "event_date": "2018-10-14",
+  "theme": {
+    "font": "Cormorant Garamond",
+    "primary_color": "#0e0a0c",
+    "secondary_color": "#180d12",
+    "accent_color": "#b8445a"
+  },
+  "sections_visibility": {
+    "hero": true,
+    "story": true,
+    "timeline": true,
+    "gallery": true,
+    "mosaic": true,
+    "video": true,
+    "forever": true
+  }
+}

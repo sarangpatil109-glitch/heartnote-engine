@@ -1,0 +1,19 @@
+{
+  "id": "sorry",
+  "name": "Midnight Apology",
+  "version": "1.0.0",
+  "author": "HeartNote Studio",
+  "category": "sorry",
+  "description": "A deep, intimate dark-themed visual experience for heartfelt apologies. Dark navy design with warm rose accents.",
+  "premium": false,
+  "supported_media": ["photo", "video"],
+  "tags": ["apology", "sorry", "dark", "rose", "luxury"],
+  "thumbnail": "thumbnail.webp",
+  "preview_images": [],
+  "supported_themes": ["luxury", "dark"],
+  "supported_music": [
+    { "name": "Soft Apology piano", "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" }
+  ],
+  "required_fields": ["from_name", "to_name", "message"],
+  "optional_fields": ["event_date"]
+}

@@ -1,0 +1,14 @@
+{
+  "sorry": {
+    "enabled": true,
+    "installed": true
+  },
+  "anniversary": {
+    "enabled": true,
+    "installed": true
+  },
+  "birthday": {
+    "enabled": true,
+    "installed": true
+  }
+}

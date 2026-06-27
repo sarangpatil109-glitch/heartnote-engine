@@ -1,0 +1,38 @@
+{
+  "name": "Midnight Apology",
+  "product_type": "sorry",
+  "version": "1",
+  "description": "A deep, intimate design for heartfelt apologies. Dark navy with warm rose accents.",
+  "colors": {
+    "background":   "#0a0c14",
+    "surface":      "#111422",
+    "surface_2":    "#181c2e",
+    "text":         "#ede8df",
+    "text_muted":   "#7a7485",
+    "accent":       "#c9645a",
+    "accent_soft":  "rgba(201,100,90,0.15)",
+    "gold":         "#c9a96e"
+  },
+  "fonts": {
+    "display": "Cormorant Garamond",
+    "body":    "Inter",
+    "display_google_url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
+  },
+  "gallery": {
+    "layout":       "grid",
+    "max_photos":   10,
+    "lightbox":     true
+  },
+  "hero": {
+    "layout":       "text-centered",
+    "show_photo":   false
+  },
+  "video": {
+    "label":        "A personal video message"
+  },
+  "animation": {
+    "style":        "fade-up",
+    "duration_ms":  700,
+    "stagger_ms":   80
+  }
+}

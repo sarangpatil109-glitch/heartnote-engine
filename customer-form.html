@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Create Your HeartNote — Personalise</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="description" content="Fill in your details, upload your photos and a personal video to create a heartfelt HeartNote experience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════════════
+       DESIGN TOKENS  (mirrored from theme.json — Midnight Apology)
+    ═══════════════════════════════════════════════════════════════════ */
+    :root {
+      --bg:             #0a0c14;
+      --surface:        #111422;
+      --surface-2:      #181c2e;
+      --surface-3:      #1e2236;
+      --surface-4:      #232742;
+      --text:           #ede8df;
+      --text-muted:     #7a7485;
+      --text-dim:       #4e4a58;
+      --accent:         #c9645a;
+      --accent-dark:    #a84a41;
+      --accent-soft:    rgba(201,100,90,.12);
+      --accent-glow:    rgba(201,100,90,.28);
+      --gold:           #c9a96e;
+      --gold-soft:      rgba(201,169,110,.10);
+      --gold-border:    rgba(201,169,110,.22);
+      --success:        #5ab88a;
+      --success-soft:   rgba(90,184,138,.12);
+      --danger:         #d9534f;
+      --danger-soft:    rgba(217,83,79,.12);
+      --border:         rgba(237,232,223,.07);
+      --border-hover:   rgba(237,232,223,.13);
+      --border-focus:   rgba(201,100,90,.50);
+      --radius-xs:      6px;
+      --radius-sm:      10px;
+      --radius-md:      14px;
+      --radius-lg:      20px;
+      --radius-xl:      28px;
+      --font-display:   "Cormorant Garamond", Georgia, serif;
+      --font-body:      "Inter", system-ui, sans-serif;
+      --ease:           cubic-bezier(.4,0,.2,1);
+      --ease-spring:    cubic-bezier(.34,1.56,.64,1);
+      --dur:            .24s;
+      /* limits (mirrored from generator.service.js / theme.json) */
+      --max-photos:     10;
+      --max-videos:     1;
+      --max-photo-mb:   20;
+      --max-video-mb:   200;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       RESET
+    ═══════════════════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       AMBIENT BACKGROUND
+    ═══════════════════════════════════════════════════════════════════ */
+    .hn-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -8%, rgba(201,100,90,.09) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 35% at 95% 105%, rgba(201,169,110,.06) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 40% at 0% 80%,  rgba(90,60,180,.04)  0%, transparent 50%);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       STICKY PROGRESS BAR
+    ═══════════════════════════════════════════════════════════════════ */
+    .hn-progress-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,12,20,.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+    }
+
+    .hn-progress-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 10px;
+    }
+
+    .hn-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .hn-logo-icon {
+      width: 28px; height: 28px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .hn-logo-icon svg { width: 14px; height: 14px; fill: #fff; }
+
+    .hn-logo-name {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: .03em;
+    }
+
+    .hn-steps {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .hn-step-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color var(--dur) var(--ease);
+    }
+
+    .hn-step-item.active { color: var(--accent); }
+    .hn-step-item.done   { color: var(--success); }
+
+    .hn-step-num {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .62rem;
+      transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    }
+
+    .hn-step-item.active .hn-step-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .hn-step-item.done .hn-step-num {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .hn-step-connector {
+      width: 24px; height: 1px;
+      background: var(--border);
+      margin: 0 3px;
+    }
+
+    @media (max-width: 460px) {
+      .hn-step-label { display: none; }
+      .hn-step-connector { width: 14px; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       PAGE LAYOUT
+    ═══════════════════════════════════════════════════════════════════ */
+    .hn-page {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px 80px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       PAGE HEADER
+    ═══════════════════════════════════════════════════════════════════ */
+    .hn-header {
+      text-align: center;
+      padding: 44px 0 36px;
+    }
+
+    .hn-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .68rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .hn-eyebrow::before,
+    .hn-eyebrow::after {
+      content: "";
+      display: block;
+      width: 20px; height: 1px;
+      background: var(--gold);
+      opacity: .4;
+    }
+
+    .hn-page-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6vw, 2.9rem);
+      font-weight: 400;
+      line-height: 1.13;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .hn-page-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hn-page-sub {
+      font-size: .875rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       SECTION CARD
+    ═══════════════════════════════════════════════════════════════════ */
+    .hn-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 1px 0 rgba(255,255,255,.04) inset,
+        0 20px 56px rgba(0,0,0,.40),
+        0 4px 16px rgba(0,0,0,.20);
+      animation: fadeUp .5s var(--ease) both;
+    }
+
+    .hn-card:nth-child(1) { animation-delay: .04s; }
+    .hn-card:nth-child(2) { animation-delay: .10s; }
+    .hn-card:nth-child(3) { animation-delay: .16s; }
+    .hn-card:nth-child(4) { animation-delay: .22s; }
+
+    /* top shimmer line */
+    .hn-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 8%; right: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: .4;
+    }
+
+    .hn-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hn-card-icon {
+      width: 36px; height: 36px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(201,100,90,.20);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hn-card-icon svg { width: 17px; height: 17px; color: var(--accent); }
+
+    .hn-card-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: .02em;
+    }
+
+    .hn-card-badge {
+      margin-left: auto;
+      font-size: .62rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3px 10px;
+      white-space: nowrap;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       FORM ELEMENTS
+    ═══════════════════════════════════════════════════════════════════ */
+    .hn-form { display: flex; flex-direction: column; gap: 20px; }
+
+    .hn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 430px) {
+      .hn-row { grid-template-columns: 1fr; }
+      .hn-card { padding: 24px 18px; }
+    }
+
+    .hn-field { display: flex; flex-direction: column; gap: 7px; }
+
+    .hn-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: .70rem;
+      font-weight: 500;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color var(--dur) var(--ease);
+    }
+
+    .hn-label .req {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: .8;
+      flex-shrink: 0;
+    }
+
+    .hn-field:focus-within > .hn-label { color: var(--accent); }
+
+    .hn-input,
+    .hn-select,
+    .hn-textarea,
+    .hn-date {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: .9375rem;
+      font-weight: 400;
+      padding: 13px 15px;
+      outline: none;
+      transition:
+        border-color var(--dur) var(--ease),
+        background   var(--dur) var(--ease),
+        box-shadow   var(--dur) var(--ease);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .hn-input::placeholder,
+    .hn-textarea::placeholder {
+      color: var(--text-muted);
+      opacity: .45;
+      font-weight: 300;
+    }
+
+    .hn-input:hover:not(:focus),
+    .hn-select:hover:not(:focus),
+    .hn-textarea:hover:not(:focus),
+    .hn-date:hover:not(:focus) {
+      border-color: var(--border-hover);
+      background: var(--surface-3);
+    }
+
+    .hn-input:focus,
+    .hn-select:focus,
+    .hn-textarea:focus,
+    .hn-date:focus {
+      border-color: var(--border-focus);
+      background: var(--surface-3);
+      box-shadow: 0 0 0 3px var(--accent-soft), 0 2px 10px rgba(0,0,0,.2);
+    }
+
+    .hn-input.error,
+    .hn-select.error,
+    .hn-textarea.error,
+    .hn-date.error {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px var(--danger-soft);
+    }
+
+    /* Select arrow */
+    .hn-select-wrap { position: relative; }
+
+    .hn-select-wrap::after {
+      content: "";
+      position: absolute;
+      right: 14px; top: 50%;
+      transform: translateY(-50%);
+      width: 0; height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 5px solid var(--text-muted);
+      pointer-events: none;
+    }
+
+    .hn-select { padding-right: 36px; cursor: pointer; }
+
+    .hn-select option {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    /* Textarea */
+    .hn-textarea {
+      resize: vertical;
+      min-height: 130px;
+      line-height: 1.65;
+      font-style: italic;
+    }
+
+    /* Date */
+    .hn-date { color-scheme: dark; cursor: pointer; }
+    .hn-date::-webkit-calendar-picker-indicator {
+      filter: invert(.55) sepia(1) saturate(2) hue-rotate(318deg);
+      cursor: pointer;
+    }
+
+    /* Char counter */
+    .hn-char-count {
+      font-size: .67rem;
+      color: var(--text-muted);
+      text-align: right;
+      letter-spacing: .03em;
+      margin-top: -3px;
+      transition: color var(--dur);
+    }
+    .hn-char-count.near  { color: var(--gold); }
+    .hn-char-count.over  { color: var(--danger); }
+
+    /* Field error message */
+    .hn-field-error {
+      font-size: .70rem;
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity .2s var(--ease), max-height .2s var(--ease);
+    }
+
+    .hn-field-error.visible {
+      opacity: 1;
+      max-height: 40px;
+    }
+
+    .hn-field-error svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+    /* Hint */
+    .hn-hint {
+      font-size: .70rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      opacity: .65;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       TEMPLATE SELECTION
+    ═══════════════════════════════════════════════════════════════════ */
+    .hn-template-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 360px) {
+      .hn-template-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .hn-template-option {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .hn-template-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+      pointer-events: none;
+    }
+
+    .hn-template-label {
+      display: block;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition:
+        border-color var(--dur) var(--ease),
+        box-shadow   var(--dur) var(--ease),
+        transform    var(--dur) var(--ease-spring);
+    }
+
+    .hn-template-option input:checked + .hn-template-label {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .hn-template-swatch {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .hn-template-swatch.swatch-1 {
+      background: linear-gradient(135deg, #0a0c14 0%, #1a1030 100%);
+    }
+    .hn-template-swatch.swatch-2 {
+      background: linear-gradient(135deg, #14080a 0%, #2e1018 100%);
+    }
+    .hn-template-swatch.swatch-3 {
+      background: linear-gradient(135deg, #080d14 0%, #101a2e 100%);
+    }
+
+    .hn-template-name {
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 8px 6px 10px;
+      background: var(--surface-2);
+      transition: color var(--dur);
+    }
+
+    .hn-template-option input:checked + .hn-template-label .hn-template-name {
+      color: var(--accent);
+    }
+
+    .hn-template-check {
+      position: absolute;
+      top: 6px; right: 6px;
+      width: 18px; height: 18px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      transform: scale(.5);
+      transition: opacity var(--dur), transform var(--dur) var(--ease-spring);
+    }
+
+    .hn-template-option input:checked ~ .hn-template-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hn-template-check svg { width: 10px; height: 10px; fill: #fff; }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       DROP ZONE
+    ═══════════════════════════════════════════════════════════════════ */
+    .hn-drop-zone {
+      border: 1.5px dashed var(--border-hover);
+      border-radius: var(--radius-md);
+      padding: 32px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition:
+        border-color var(--dur) var(--ease),
+        background   var(--dur) var(--ease),
+        transform    var(--dur) var(--ease);
+      position: relative;
+    }
+
+    .hn-drop-zone:hover,
+    .hn-drop-zone.drag-over {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: scale(1.005);
+    }
+
+    .hn-drop-zone.drag-over { border-style: solid; }
+
+    .hn-drop-icon {
+      width: 44px; height: 44px;
+      background: var(--surface-3);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 12px;
+      transition: background var(--dur);
+    }
+
+    .hn-drop-zone:hover .hn-drop-icon,
+    .hn-drop-zone.drag-over .hn-drop-icon {
+      background: var(--accent-soft);
+    }
+
+    .hn-drop-icon svg { width: 20px; height: 20px; color: var(--text-muted); }
+
+    .hn-drop-title {
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .hn-drop-title span { color: var(--accent); }
+
+    .hn-drop-sub {
+      font-size: .72rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .hn-drop-input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       UPLOAD COUNT BADGE
+    ═══════════════════════════════════════════════════════════════════ */
+    .hn-upload-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .hn-upload-count {
+      font-size: .72rem;
+      color: var(--text-muted);
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3px 10px;
+      transition: color var(--dur), border-color var(--dur);
+    }
+
+    .hn-upload-count.has-files {
+      color: var(--accent);
+      border-color: rgba(201,100,90,.25);
+    }
+
+    .hn-clear-all {
+      font-size: .70rem;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 3px 0;
+      transition: color var(--dur);
+      display: none;
+    }
+
+    .hn-clear-all.visible { display: block; }
+    .hn-clear-all:hover { color: var(--danger); }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       PREVIEW GRID (PHOTOS)
+    ═══════════════════════════════════════════════════════════════════ */
+    .hn-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .hn-thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      animation: thumbIn .25s var(--ease-spring) both;
+    }
+
+    @keyframes thumbIn {
+      from { opacity: 0; transform: scale(.8); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .hn-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hn-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity var(--dur);
+    }
+
+    .hn-thumb:hover .hn-thumb-overlay { opacity: 1; }
+
+    .hn-thumb-remove {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--danger);
+      border: none;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform var(--dur) var(--ease-spring);
+      color: #fff;
+    }
+
+    .hn-thumb-remove:hover { transform: scale(1.15); }
+    .hn-thumb-remove svg { width: 13px; height: 13px; fill: currentColor; }
+
+    /* Upload progress overlay on thumb */
+    .hn-thumb-progress {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,12,20,.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .hn-thumb-progress.done { display: none; }
+
+    .hn-progress-ring {
+      width: 36px; height: 36px;
+    }
+
+    .hn-progress-ring-track {
+      fill: none;
+      stroke: rgba(255,255,255,.15);
+      stroke-width: 3;
+    }
+
+    .hn-progress-ring-fill {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 100.5; /* 2π × 16 */
+      stroke-dashoffset: 100.5;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+      transition: stroke-dashoffset .2s linear;
+    }
+
+    .hn-progress-pct {
+      font-size: .58rem;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       VIDEO PREVIEW LIST
+    ═══════════════════════════════════════════════════════════════════ */
+    .hn-video-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .hn-video-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      animation: fadeUp .25s var(--ease) both;
+    }
+
+    .hn-video-thumb {
+      width: 52px; height: 52px;
+      border-radius: var(--radius-xs);
+      background: var(--surface-3);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+
+    .hn-video-thumb video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .hn-video-thumb-icon {
+      position: absolute;
+      inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,.45);
+    }
+
+    .hn-video-thumb-icon svg { width: 18px; height: 18px; fill: #fff; opacity: .85; }
+
+    .hn-video-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hn-video-name {
+      font-size: .78rem;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hn-video-size {
+      font-size: .67rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* progress bar for video */
+    .hn-video-progress-bar {
+      height: 3px;
+      background: var(--surface-4);
+      border-radius: 3px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .hn-video-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      border-radius: 3px;
+      width: 0%;
+      transition: width .15s linear;
+    }
+
+    .hn-video-remove {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: background var(--dur), color var(--dur), border-color var(--dur);
+    }
+
+    .hn-video-remove:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .hn-video-remove svg { width: 12px; height: 12px; fill: currentColor; }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       INFO / GOLD CHIP
+    ═══════════════════════════════════════════════════════════════════ */
+    .hn-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+    }
+
+    .hn-chip svg { width: 14px; height: 14px; color: var(--gold); flex-shrink: 0; margin-top: 1px; }
+
+    .hn-chip-text {
+      font-size: .75rem;
+      color: var(--gold);
+      line-height: 1.45;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       GLOBAL ERROR BANNER
+    ═══════════════════════════════════════════════════════════════════ */
+    .hn-error-banner {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: var(--danger-soft);
+      border: 1px solid rgba(217,83,79,.30);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .hn-error-banner.visible { display: flex; }
+
+    .hn-error-banner svg { width: 16px; height: 16px; color: var(--danger); flex-shrink: 0; }
+
+    .hn-error-banner-text {
+      font-size: .78rem;
+      color: var(--danger);
+      line-height: 1.4;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       SUBMIT BUTTON
+    ═══════════════════════════════════════════════════════════════════ */
+    .hn-submit-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hn-btn-primary {
+      width: 100%;
+      padding: 16px 24px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: .875rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform  var(--dur) var(--ease),
+        box-shadow var(--dur) var(--ease),
+        filter     var(--dur) var(--ease);
+      box-shadow:
+        0 4px 22px rgba(201,100,90,.38),
+        0 1px 0 rgba(255,255,255,.12) inset;
+    }
+
+    .hn-btn-primary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.13), transparent 55%);
+      opacity: 0;
+      transition: opacity var(--dur);
+    }
+
+    .hn-btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(201,100,90,.48), 0 1px 0 rgba(255,255,255,.12) inset;
+      filter: brightness(1.06);
+    }
+
+    .hn-btn-primary:hover::before { opacity: 1; }
+    .hn-btn-primary:active:not(:disabled) { transform: translateY(0); filter: brightness(.96); }
+
+    .hn-btn-primary:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      filter: saturate(.5);
+    }
+
+    .hn-btn-primary svg { width: 17px; height: 17px; flex-shrink: 0; transition: transform var(--dur); }
+    .hn-btn-primary:hover:not(:disabled) svg { transform: translateX(3px); }
+
+    .hn-btn-spinner {
+      width: 18px; height: 18px;
+      border: 2.5px solid rgba(255,255,255,.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .65s linear infinite;
+      display: none;
+    }
+
+    .hn-btn-primary.loading .hn-btn-spinner { display: block; }
+    .hn-btn-primary.loading .hn-btn-label,
+    .hn-btn-primary.loading .hn-btn-arrow { display: none; }
+
+    .hn-submit-note {
+      text-align: center;
+      font-size: .68rem;
+      color: var(--text-muted);
+      opacity: .55;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .hn-submit-note svg { width: 11px; height: 11px; }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       TOAST NOTIFICATION
+    ═══════════════════════════════════════════════════════════════════ */
+    .hn-toast-host {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .hn-toast {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-3);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      font-size: .78rem;
+      font-weight: 500;
+      color: var(--text);
+      box-shadow: 0 8px 28px rgba(0,0,0,.45);
+      animation: toastIn .3s var(--ease-spring) both;
+      pointer-events: auto;
+      white-space: nowrap;
+    }
+
+    .hn-toast.error { border-color: rgba(217,83,79,.35); }
+    .hn-toast.error svg { color: var(--danger); }
+    .hn-toast.success { border-color: rgba(90,184,138,.30); }
+    .hn-toast.success svg { color: var(--success); }
+    .hn-toast svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px) scale(.94); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       UTILITIES & ANIMATIONS
+    ═══════════════════════════════════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px; height: 1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+    }
+
+    /* Divider */
+    .hn-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 4px 0;
+    }
+
+    /* Section label inside card (smaller subsections) */
+    .hn-sub-label {
+      font-size: .67rem;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hn-ambient" aria-hidden="true"></div>
+
+  <!-- ── Toast host ──────────────────────────────────────────────────── -->
+  <div class="hn-toast-host" id="hn-toast-host" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       STICKY PROGRESS NAV
+  ═══════════════════════════════════════════════════════════════════ -->
+  <nav class="hn-progress-nav" aria-label="Order progress">
+    <div class="hn-progress-inner">
+      <a href="#" class="hn-logo" aria-label="HeartNote home">
+        <span class="hn-logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </span>
+        <span class="hn-logo-name">HeartNote</span>
+      </a>
+
+      <ol class="hn-steps" aria-label="Steps">
+        <li class="hn-step-item done" aria-label="Step 1 Theme complete">
+          <span class="hn-step-num" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z"/></svg>
+          </span>
+          <span class="hn-step-label">Theme</span>
+        </li>
+        <li class="hn-step-connector" aria-hidden="true"></li>
+        <li class="hn-step-item active" aria-current="step" aria-label="Step 2 Details current">
+          <span class="hn-step-num" aria-hidden="true">2</span>
+          <span class="hn-step-label">Details</span>
+        </li>
+        <li class="hn-step-connector" aria-hidden="true"></li>
+        <li class="hn-step-item" aria-label="Step 3 Review upcoming">
+          <span class="hn-step-num" aria-hidden="true">3</span>
+          <span class="hn-step-label">Review</span>
+        </li>
+        <li class="hn-step-connector" aria-hidden="true"></li>
+        <li class="hn-step-item" aria-label="Step 4 Pay upcoming">
+          <span class="hn-step-num" aria-hidden="true">4</span>
+          <span class="hn-step-label">Pay</span>
+        </li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       PAGE
+  ═══════════════════════════════════════════════════════════════════ -->
+  <div class="hn-page">
+
+    <!-- Header -->
+    <header class="hn-header" style="animation: fadeUp .5s var(--ease) both;">
+      <p class="hn-eyebrow" aria-hidden="true">Step 2 of 4</p>
+      <h1 class="hn-page-title">Personalise your<br /><em>HeartNote</em></h1>
+      <p class="hn-page-sub">Fill in the details below. Your message, memories, and moments — all in one place.</p>
+    </header>
+
+    <!-- Global error banner -->
+    <div class="hn-error-banner" id="hn-global-error" role="alert" aria-live="assertive">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0zm-8-5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-1.5 0v-4.5A.75.75 0 0 1 10 5zm0 10a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" clip-rule="evenodd"/></svg>
+      <span class="hn-error-banner-text" id="hn-global-error-text"></span>
+    </div>
+
+    <form id="hn-main-form" novalidate autocomplete="on">
+
+      <!-- ── CARD 1: Customer Details ─────────────────────────────── -->
+      <section class="hn-card" aria-labelledby="card-details-title">
+        <div class="hn-card-header">
+          <div class="hn-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-7 9a7 7 0 1 1 14 0H3z"/></svg>
+          </div>
+          <h2 class="hn-card-title" id="card-details-title">Your Details</h2>
+          <span class="hn-card-badge" aria-hidden="true">Required</span>
+        </div>
+
+        <div class="hn-form">
+
+          <!-- From / To -->
+          <div class="hn-row">
+            <div class="hn-field">
+              <label class="hn-label" for="hn-from-name">
+                From <span class="req" aria-label="required"></span>
+              </label>
+              <input
+                class="hn-input"
+                type="text"
+                id="hn-from-name"
+                name="from_name"
+                placeholder="Your name"
+                autocomplete="given-name"
+                maxlength="60"
+                aria-required="true"
+              />
+              <span class="hn-field-error" id="err-from-name" aria-live="polite">
+                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 3.75a.75.75 0 0 1 1.5 0v3.5a.75.75 0 0 1-1.5 0v-3.5zm.75 7a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5z"/></svg>
+                Please enter your name.
+              </span>
+            </div>
+
+            <div class="hn-field">
+              <label class="hn-label" for="hn-to-name">
+                To <span class="req" aria-label="required"></span>
+              </label>
+              <input
+                class="hn-input"
+                type="text"
+                id="hn-to-name"
+                name="to_name"
+                placeholder="Their name"
+                autocomplete="off"
+                maxlength="60"
+                aria-required="true"
+              />
+              <span class="hn-field-error" id="err-to-name" aria-live="polite">
+                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 3.75a.75.75 0 0 1 1.5 0v3.5a.75.75 0 0 1-1.5 0v-3.5zm.75 7a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5z"/></svg>
+                Please enter their name.
+              </span>
+            </div>
+          </div>
+
+          <hr class="hn-divider" />
+
+          <!-- Contact Info -->
+          <div class="hn-row">
+            <div class="hn-field">
+              <label class="hn-label" for="hn-email">
+                Your Email <span class="req" aria-label="required"></span>
+              </label>
+              <input
+                class="hn-input"
+                type="email"
+                id="hn-email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                aria-required="true"
+              />
+              <span class="hn-field-error" id="err-email" aria-live="polite">
+                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 3.75a.75.75 0 0 1 1.5 0v3.5a.75.75 0 0 1-1.5 0v-3.5zm.75 7a.75.75 0 1 1 0-1.5.75 0 0 1 0 1.5z"/></svg>
+                Please enter a valid email address.
+              </span>
+            </div>
+
+            <div class="hn-field">
+              <label class="hn-label" for="hn-phone">
+                Your Phone (10-digit) <span class="req" aria-label="required"></span>
+              </label>
+              <input
+                class="hn-input"
+                type="tel"
+                id="hn-phone"
+                name="phone"
+                placeholder="9876543210"
+                autocomplete="tel"
+                maxlength="10"
+                aria-required="true"
+              />
+              <span class="hn-field-error" id="err-phone" aria-live="polite">
+                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 3.75a.75.75 0 0 1 1.5 0v3.5a.75.75 0 0 1-1.5 0v-3.5zm.75 7a.75.75 0 1 1 0-1.5.75 0 0 1 0 1.5z"/></svg>
+                Please enter a valid 10-digit phone number.
+              </span>
+            </div>
+          </div>
+
+          <hr class="hn-divider" />
+
+          <!-- Product Type -->
+          <div class="hn-field">
+            <label class="hn-label" for="hn-product-type">
+              Occasion <span class="req" aria-label="required"></span>
+            </label>
+            <div class="hn-select-wrap">
+              <select class="hn-select" id="hn-product-type" name="product_type" aria-required="true">
+                <option value="">Choose an occasion…</option>
+                <option value="sorry"       selected>💌 Heartfelt Apology</option>
+                <option value="birthday">🎂 Birthday</option>
+                <option value="anniversary">💕 Anniversary</option>
+                <option value="love">❤️ Love Note</option>
+                <option value="thankyou">🙏 Thank You</option>
+              </select>
+            </div>
+            <span class="hn-field-error" id="err-product-type" aria-live="polite">
+              <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 3.75a.75.75 0 0 1 1.5 0v3.5a.75.75 0 0 1-1.5 0v-3.5zm.75 7a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5z"/></svg>
+              Please choose an occasion.
+            </span>
+          </div>
+
+          <hr class="hn-divider" />
+
+          <!-- Personal Message -->
+          <div class="hn-field">
+            <label class="hn-label" for="hn-message">
+              Personal Message <span class="req" aria-label="required"></span>
+            </label>
+            <textarea
+              class="hn-textarea"
+              id="hn-message"
+              name="custom_message"
+              placeholder="Say what you've always wanted to say…"
+              maxlength="800"
+              rows="5"
+              aria-required="true"
+              aria-describedby="hn-char-count"
+            ></textarea>
+            <span class="hn-char-count" id="hn-char-count" aria-live="polite">0 / 800</span>
+            <span class="hn-field-error" id="err-message" aria-live="polite">
+              <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 3.75a.75.75 0 0 1 1.5 0v3.5a.75.75 0 0 1-1.5 0v-3.5zm.75 7a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5z"/></svg>
+              Please write a personal message.
+            </span>
+          </div>
+
+          <hr class="hn-divider" />
+
+          <!-- Event Date -->
+          <div class="hn-field">
+            <label class="hn-label" for="hn-event-date">
+              Event Date <span class="req" aria-label="required"></span>
+            </label>
+            <input
+              class="hn-date"
+              type="date"
+              id="hn-event-date"
+              name="event_date"
+              aria-required="true"
+            />
+            <span class="hn-hint">The HeartNote will be revealed on this date.</span>
+            <span class="hn-field-error" id="err-event-date" aria-live="polite">
+              <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 3.75a.75.75 0 0 1 1.5 0v3.5a.75.75 0 0 1-1.5 0v-3.5zm.75 7a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5z"/></svg>
+              Please select a future date.
+            </span>
+          </div>
+
+        </div><!-- /.hn-form -->
+      </section>
+
+      <!-- ── CARD 2: Template Selection ──────────────────────────── -->
+      <section class="hn-card" aria-labelledby="card-template-title">
+        <div class="hn-card-header">
+          <div class="hn-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H4zm0 2h12v10H4V5z" clip-rule="evenodd"/><path d="M6 7h8v2H6V7zm0 4h5v2H6v-2z"/></svg>
+          </div>
+          <h2 class="hn-card-title" id="card-template-title">Choose a Template</h2>
+          <span class="hn-card-badge" aria-hidden="true">Required</span>
+        </div>
+
+        <fieldset style="border:none; padding:0;" aria-required="true">
+          <legend class="visually-hidden">Select a template style</legend>
+
+          <div class="hn-template-grid" role="radiogroup" aria-label="Template options">
+
+            <div class="hn-template-option">
+              <input type="radio" name="template_id" id="tmpl-1" value="template-1" checked />
+              <label class="hn-template-label" for="tmpl-1">
+                <div class="hn-template-swatch swatch-1" aria-hidden="true">🌙</div>
+                <div class="hn-template-name">Midnight</div>
+              </label>
+              <span class="hn-template-check" aria-hidden="true">
+                <svg viewBox="0 0 16 16"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z"/></svg>
+              </span>
+            </div>
+
+            <div class="hn-template-option">
+              <input type="radio" name="template_id" id="tmpl-2" value="template-2" />
+              <label class="hn-template-label" for="tmpl-2">
+                <div class="hn-template-swatch swatch-2" aria-hidden="true">🌹</div>
+                <div class="hn-template-name">Rose</div>
+              </label>
+              <span class="hn-template-check" aria-hidden="true">
+                <svg viewBox="0 0 16 16"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z"/></svg>
+              </span>
+            </div>
+
+            <div class="hn-template-option">
+              <input type="radio" name="template_id" id="tmpl-3" value="template-3" />
+              <label class="hn-template-label" for="tmpl-3">
+                <div class="hn-template-swatch swatch-3" aria-hidden="true">🌊</div>
+                <div class="hn-template-name">Ocean</div>
+              </label>
+              <span class="hn-template-check" aria-hidden="true">
+                <svg viewBox="0 0 16 16"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z"/></svg>
+              </span>
+            </div>
+
+          </div>
+        </fieldset>
+
+        <span class="hn-field-error" id="err-template" aria-live="polite" style="margin-top:10px">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 3.75a.75.75 0 0 1 1.5 0v3.5a.75.75 0 0 1-1.5 0v-3.5zm.75 7a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5z"/></svg>
+          Please select a template.
+        </span>
+      </section>
+
+      <!-- ── CARD 3: Photo Upload ─────────────────────────────────── -->
+      <section class="hn-card" aria-labelledby="card-photos-title">
+        <div class="hn-card-header">
+          <div class="hn-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M1 8a2 2 0 0 1 2-2h.93a2 2 0 0 0 1.664-.89l.812-1.22A2 2 0 0 1 8.07 3h3.86a2 2 0 0 1 1.664.89l.812 1.22A2 2 0 0 0 16.07 6H17a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8zm13.5 3a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0zM10 14a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" clip-rule="evenodd"/></svg>
+          </div>
+          <h2 class="hn-card-title" id="card-photos-title">Your Photos</h2>
+          <span class="hn-card-badge" aria-hidden="true">Up to 10</span>
+        </div>
+
+        <div class="hn-upload-meta">
+          <span class="hn-upload-count" id="photo-count">0 / 10 photos</span>
+          <button type="button" class="hn-clear-all" id="photo-clear" aria-label="Remove all photos">Remove all</button>
+        </div>
+
+        <!-- Drop zone -->
+        <div
+          class="hn-drop-zone"
+          id="photo-drop-zone"
+          role="button"
+          tabindex="0"
+          aria-label="Drop photos here or click to browse"
+          aria-describedby="photo-drop-desc"
+        >
+          <div class="hn-drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5"/></svg>
+          </div>
+          <p class="hn-drop-title">Drop photos here or <span>browse</span></p>
+          <p class="hn-drop-sub" id="photo-drop-desc">JPG, PNG, WebP, HEIC · Max 20 MB each · Up to 10 photos</p>
+          <input
+            class="hn-drop-input"
+            type="file"
+            id="hn-photo-input"
+            name="photos"
+            accept="image/jpeg,image/png,image/webp,image/heic"
+            multiple
+            aria-hidden="true"
+            tabindex="-1"
+          />
+        </div>
+
+        <!-- Preview grid -->
+        <div class="hn-preview-grid" id="photo-preview-grid" role="list" aria-label="Uploaded photos" aria-live="polite"></div>
+
+        <span class="hn-field-error" id="err-photos" aria-live="polite" style="margin-top:12px"></span>
+      </section>
+
+      <!-- ── CARD 4: Video Upload ─────────────────────────────────── -->
+      <section class="hn-card" aria-labelledby="card-video-title">
+        <div class="hn-card-header">
+          <div class="hn-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M6.3 2.841A1.5 1.5 0 0 0 4 4.11V15.89a1.5 1.5 0 0 0 2.3 1.269l9.344-5.89a1.5 1.5 0 0 0 0-2.538L6.3 2.84z"/></svg>
+          </div>
+          <h2 class="hn-card-title" id="card-video-title">Personal Video</h2>
+          <span class="hn-card-badge" aria-hidden="true">Optional · 1 video</span>
+        </div>
+
+        <div class="hn-upload-meta">
+          <span class="hn-upload-count" id="video-count">0 / 1 video</span>
+          <button type="button" class="hn-clear-all" id="video-clear" aria-label="Remove video">Remove</button>
+        </div>
+
+        <div
+          class="hn-drop-zone"
+          id="video-drop-zone"
+          role="button"
+          tabindex="0"
+          aria-label="Drop a video here or click to browse"
+          aria-describedby="video-drop-desc"
+        >
+          <div class="hn-drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25z"/></svg>
+          </div>
+          <p class="hn-drop-title">Drop your video here or <span>browse</span></p>
+          <p class="hn-drop-sub" id="video-drop-desc">MP4, MOV, AVI · Max 200 MB · 1 video</p>
+          <input
+            class="hn-drop-input"
+            type="file"
+            id="hn-video-input"
+            name="video"
+            accept="video/mp4,video/quicktime,video/x-msvideo"
+            aria-hidden="true"
+            tabindex="-1"
+          />
+        </div>
+
+        <div class="hn-video-list" id="video-preview-list" role="list" aria-label="Uploaded videos" aria-live="polite"></div>
+
+        <span class="hn-field-error" id="err-videos" aria-live="polite" style="margin-top:12px"></span>
+
+        <div style="margin-top:16px">
+          <div class="hn-chip">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0zM9 9a.75.75 0 0 0 0 1.5h.253l-.379 1.515A1.75 1.75 0 0 0 10.572 14H11a.75.75 0 0 0 0-1.5h-.428l.379-1.515A1.75 1.75 0 0 0 9.428 9H9z" clip-rule="evenodd"/></svg>
+            <p class="hn-chip-text">A video makes your HeartNote 3× more emotional. Record a short personal message — even 30 seconds is enough.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Submit ───────────────────────────────────────────────── -->
+      <div class="hn-submit-wrap" style="animation: fadeUp .5s .28s var(--ease) both;">
+        <button class="hn-btn-primary" type="submit" id="hn-submit-btn" aria-label="Continue to review">
+          <span class="hn-btn-spinner" aria-hidden="true"></span>
+          <span class="hn-btn-label">Continue to Review</span>
+          <svg class="hn-btn-arrow" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10z" clip-rule="evenodd"/></svg>
+        </button>
+        <p class="hn-submit-note">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 1a4.5 4.5 0 0 0-4.5 4.5V9H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-.5V5.5A4.5 4.5 0 0 0 10 1zm3 8V5.5a3 3 0 1 0-6 0V9h6z" clip-rule="evenodd"/></svg>
+          Your data is encrypted and never shared.
+        </p>
+      </div>
+
+    </form><!-- /#hn-main-form -->
+  </div><!-- /.hn-page -->
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════════════════════════════ -->
+  <script>
+  "use strict";
+
+  /* ══════════════════════════════════════════════════════════════════
+     CONSTANTS  (mirrored from generator.service.js / theme.json)
+  ═══════════════════════════════════════════════════════════════════ */
+  const MAX_PHOTOS     = 10;
+  const MAX_VIDEOS     = 1;
+  const MAX_PHOTO_MB   = 20;
+  const MAX_VIDEO_MB   = 200;
+  const MAX_MSG_CHARS  = 800;
+  const NEAR_LIMIT     = Math.round(MAX_MSG_CHARS * 0.80);
+
+  // MIME types mirrored from mimeToExt() in generator.service.js
+  const ALLOWED_PHOTO_TYPES = new Set([
+    "image/jpeg", "image/png", "image/webp", "image/heic",
+  ]);
+  const ALLOWED_VIDEO_TYPES = new Set([
+    "video/mp4", "video/quicktime", "video/x-msvideo",
+  ]);
+
+  /* ══════════════════════════════════════════════════════════════════
+     STATE
+  ═══════════════════════════════════════════════════════════════════ */
+  const state = {
+    photos: [],   // { file, id, objectUrl, progress, uploaded }
+    videos: [],   // { file, id, objectUrl, progress, uploaded }
+  };
+
+  /* ══════════════════════════════════════════════════════════════════
+     DOM REFS
+  ═══════════════════════════════════════════════════════════════════ */
+  const form          = document.getElementById("hn-main-form");
+  const textarea      = document.getElementById("hn-message");
+  const charCount     = document.getElementById("hn-char-count");
+  const dateInput     = document.getElementById("hn-event-date");
+  const photoInput    = document.getElementById("hn-photo-input");
+  const videoInput    = document.getElementById("hn-video-input");
+  const photoDropZone = document.getElementById("photo-drop-zone");
+  const videoDropZone = document.getElementById("video-drop-zone");
+  const photoGrid     = document.getElementById("photo-preview-grid");
+  const videoList     = document.getElementById("video-preview-list");
+  const photoCountEl  = document.getElementById("photo-count");
+  const videoCountEl  = document.getElementById("video-count");
+  const photoClearBtn = document.getElementById("photo-clear");
+  const videoClearBtn = document.getElementById("video-clear");
+  const submitBtn     = document.getElementById("hn-submit-btn");
+  const globalError   = document.getElementById("hn-global-error");
+  const globalErrText = document.getElementById("hn-global-error-text");
+  const toastHost     = document.getElementById("hn-toast-host");
+
+  /* ══════════════════════════════════════════════════════════════════
+     UTILITIES
+  ═══════════════════════════════════════════════════════════════════ */
+  let _idSeq = 0;
+  const uid  = () => `hn-${++_idSeq}`;
+  const mb   = (bytes) => (bytes / 1024 / 1024).toFixed(1);
+  const fmt  = (bytes) => `${mb(bytes)} MB`;
+
+  function showToast(msg, type = "info", dur = 3500) {
+    const icons = {
+      error:   `<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0zm-8-5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-1.5 0v-4.5A.75.75 0 0 1 10 5zm0 10a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" clip-rule="evenodd"/></svg>`,
+      success: `<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5z" clip-rule="evenodd"/></svg>`,
+      info:    `<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0zM9 9a.75.75 0 0 0 0 1.5h.253l-.379 1.515A1.75 1.75 0 0 0 10.572 14H11a.75.75 0 0 0 0-1.5h-.428l.379-1.515A1.75 1.75 0 0 0 9.428 9H9z" clip-rule="evenodd"/></svg>`,
+    };
+    const t = document.createElement("div");
+    t.className = `hn-toast ${type}`;
+    t.innerHTML = (icons[type] || "") + `<span>${msg}</span>`;
+    toastHost.appendChild(t);
+    setTimeout(() => {
+      t.style.transition = "opacity .3s, transform .3s";
+      t.style.opacity = "0";
+      t.style.transform = "translateY(8px)";
+      setTimeout(() => t.remove(), 310);
+    }, dur);
+  }
+
+  function setFieldError(id, show, msg) {
+    const el  = document.getElementById(`err-${id}`);
+    const inp = document.getElementById(`hn-${id}`) ||
+                document.querySelector(`[name="${id}"]`);
+    if (el) {
+      if (msg) el.querySelector("span") && (el.childNodes[el.childNodes.length - 1].textContent = ` ${msg}`);
+      el.classList.toggle("visible", show);
+    }
+    if (inp) inp.classList.toggle("error", show);
+  }
+
+  function clearFieldError(id) { setFieldError(id, false); }
+
+  function showGlobalError(msg) {
+    globalErrText.textContent = msg;
+    globalError.classList.add("visible");
+    globalError.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function hideGlobalError() { globalError.classList.remove("visible"); }
+
+  /* ══════════════════════════════════════════════════════════════════
+     CHAR COUNTER
+  ═══════════════════════════════════════════════════════════════════ */
+  textarea.addEventListener("input", () => {
+    const len = textarea.value.length;
+    charCount.textContent = `${len} / ${MAX_MSG_CHARS}`;
+    charCount.classList.remove("near", "over");
+    if (len >= MAX_MSG_CHARS) charCount.classList.add("over");
+    else if (len >= NEAR_LIMIT) charCount.classList.add("near");
+    if (len > 0) clearFieldError("message");
+  });
+
+  /* ══════════════════════════════════════════════════════════════════
+     DATE — set min to today
+  ═══════════════════════════════════════════════════════════════════ */
+  dateInput.setAttribute("min", new Date().toISOString().split("T")[0]);
+  dateInput.addEventListener("change", () => { if (dateInput.value) clearFieldError("event-date"); });
+
+  /* ══════════════════════════════════════════════════════════════════
+     PHOTO UPLOAD
+  ═══════════════════════════════════════════════════════════════════ */
+  setupDropZone({
+    zone:       photoDropZone,
+    input:      photoInput,
+    kind:       "photo",
+    allowedTypes: ALLOWED_PHOTO_TYPES,
+    maxCount:   MAX_PHOTOS,
+    maxMb:      MAX_PHOTO_MB,
+    onFiles:    addPhotos,
+  });
+
+  photoClearBtn.addEventListener("click", clearAllPhotos);
+
+  function addPhotos(files) {
+    const errEl = document.getElementById("err-photos");
+    const remaining = MAX_PHOTOS - state.photos.length;
+
+    if (files.length > remaining) {
+      showToast(`You can add up to ${MAX_PHOTOS} photos. ${remaining} slot(s) remaining.`, "error");
+      files = files.slice(0, remaining);
+    }
+
+    files.forEach((file) => {
+      // Type check
+      if (!ALLOWED_PHOTO_TYPES.has(file.type)) {
+        showToast(`"${file.name}" is not a supported image type.`, "error");
+        return;
+      }
+      // Size check
+      if (file.size > MAX_PHOTO_MB * 1024 * 1024) {
+        showToast(`"${file.name}" exceeds the ${MAX_PHOTO_MB} MB limit.`, "error");
+        return;
+      }
+
+      const id        = uid();
+      const objectUrl = URL.createObjectURL(file);
+      state.photos.push({ file, id, objectUrl, progress: 0, uploaded: false });
+      renderPhotoThumb({ id, objectUrl });
+      simulateUpload(id, "photo");
+    });
+
+    updatePhotoCounts();
+    if (state.photos.length > 0) {
+      errEl.classList.remove("visible");
+    }
+  }
+
+  function renderPhotoThumb({ id, objectUrl }) {
+    const item = document.createElement("div");
+    item.className = "hn-thumb";
+    item.id        = `thumb-${id}`;
+    item.setAttribute("role", "listitem");
+    item.setAttribute("aria-label", "Uploaded photo");
+
+    const circumference = 2 * Math.PI * 16; // r=16
+
+    item.innerHTML = `
+      <img src="${objectUrl}" alt="Uploaded photo" loading="lazy" />
+      <div class="hn-thumb-overlay">
+        <button type="button" class="hn-thumb-remove" data-id="${id}" aria-label="Remove photo">
+          <svg viewBox="0 0 16 16"><path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5zM11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H2.506a.58.58 0 0 0-.01 0H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66H14.5a.5.5 0 0 0 0-1h-.994z"/></svg>
+        </button>
+      </div>
+      <div class="hn-thumb-progress" id="prog-${id}">
+        <svg class="hn-progress-ring" viewBox="0 0 36 36" aria-hidden="true">
+          <circle class="hn-progress-ring-track" cx="18" cy="18" r="16"/>
+          <circle class="hn-progress-ring-fill" id="ring-${id}" cx="18" cy="18" r="16"
+            style="stroke-dasharray:${circumference.toFixed(1)}; stroke-dashoffset:${circumference.toFixed(1)};"/>
+        </svg>
+        <span class="hn-progress-pct" id="pct-${id}">0%</span>
+      </div>
+    `;
+
+    photoGrid.appendChild(item);
+
+    item.querySelector(".hn-thumb-remove").addEventListener("click", (e) => {
+      removePhoto(e.currentTarget.dataset.id);
+    });
+  }
+
+  function removePhoto(id) {
+    const idx = state.photos.findIndex((p) => p.id === id);
+    if (idx === -1) return;
+    URL.revokeObjectURL(state.photos[idx].objectUrl);
+    state.photos.splice(idx, 1);
+    const el = document.getElementById(`thumb-${id}`);
+    if (el) {
+      el.style.transform = "scale(0)";
+      el.style.opacity   = "0";
+      el.style.transition = "transform .2s, opacity .2s";
+      setTimeout(() => el.remove(), 210);
+    }
+    updatePhotoCounts();
+  }
+
+  function clearAllPhotos() {
+    state.photos.forEach((p) => URL.revokeObjectURL(p.objectUrl));
+    state.photos = [];
+    photoGrid.innerHTML = "";
+    updatePhotoCounts();
+  }
+
+  function updatePhotoCounts() {
+    const n = state.photos.length;
+    photoCountEl.textContent = `${n} / ${MAX_PHOTOS} photo${n !== 1 ? "s" : ""}`;
+    photoCountEl.classList.toggle("has-files", n > 0);
+    photoClearBtn.classList.toggle("visible", n > 0);
+    // Reset file input so same files can be re-added after removal
+    photoInput.value = "";
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     VIDEO UPLOAD
+  ═══════════════════════════════════════════════════════════════════ */
+  setupDropZone({
+    zone:         videoDropZone,
+    input:        videoInput,
+    kind:         "video",
+    allowedTypes: ALLOWED_VIDEO_TYPES,
+    maxCount:     MAX_VIDEOS,
+    maxMb:        MAX_VIDEO_MB,
+    onFiles:      addVideos,
+  });
+
+  videoClearBtn.addEventListener("click", clearAllVideos);
+
+  function addVideos(files) {
+    const remaining = MAX_VIDEOS - state.videos.length;
+    if (remaining <= 0) {
+      showToast("Only 1 video allowed. Remove the current video first.", "error");
+      return;
+    }
+    files = Array.from(files).slice(0, remaining);
+
+    files.forEach((file) => {
+      if (!ALLOWED_VIDEO_TYPES.has(file.type)) {
+        showToast(`"${file.name}" is not a supported video type.`, "error");
+        return;
+      }
+      if (file.size > MAX_VIDEO_MB * 1024 * 1024) {
+        showToast(`"${file.name}" exceeds the ${MAX_VIDEO_MB} MB limit.`, "error");
+        return;
+      }
+
+      const id        = uid();
+      const objectUrl = URL.createObjectURL(file);
+      state.videos.push({ file, id, objectUrl, progress: 0, uploaded: false });
+      renderVideoItem({ id, file, objectUrl });
+      simulateUpload(id, "video");
+    });
+
+    updateVideoCounts();
+  }
+
+  function renderVideoItem({ id, file, objectUrl }) {
+    const item = document.createElement("div");
+    item.className = "hn-video-item";
+    item.id        = `video-item-${id}`;
+    item.setAttribute("role", "listitem");
+
+    item.innerHTML = `
+      <div class="hn-video-thumb" aria-hidden="true">
+        <video src="${objectUrl}" muted playsinline preload="metadata" style="object-fit:cover;width:100%;height:100%;"></video>
+        <div class="hn-video-thumb-icon">
+          <svg viewBox="0 0 24 24"><path d="M6.3 2.841A1.5 1.5 0 0 0 4 4.11V15.89a1.5 1.5 0 0 0 2.3 1.269l9.344-5.89a1.5 1.5 0 0 0 0-2.538L6.3 2.84z"/></svg>
+        </div>
+      </div>
+      <div class="hn-video-info">
+        <div class="hn-video-name" title="${file.name}">${file.name}</div>
+        <div class="hn-video-size">${fmt(file.size)}</div>
+        <div class="hn-video-progress-bar">
+          <div class="hn-video-progress-fill" id="vprog-${id}"></div>
+        </div>
+      </div>
+      <button type="button" class="hn-video-remove" data-id="${id}" aria-label="Remove video">
+        <svg viewBox="0 0 16 16"><path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5zM11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H2.506a.58.58 0 0 0-.01 0H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66H14.5a.5.5 0 0 0 0-1h-.994z"/></svg>
+      </button>
+    `;
+
+    videoList.appendChild(item);
+
+    item.querySelector(".hn-video-remove").addEventListener("click", (e) => {
+      removeVideo(e.currentTarget.dataset.id);
+    });
+  }
+
+  function removeVideo(id) {
+    const idx = state.videos.findIndex((v) => v.id === id);
+    if (idx === -1) return;
+    URL.revokeObjectURL(state.videos[idx].objectUrl);
+    state.videos.splice(idx, 1);
+    const el = document.getElementById(`video-item-${id}`);
+    if (el) {
+      el.style.opacity   = "0";
+      el.style.transform = "translateX(-8px)";
+      el.style.transition = "opacity .2s, transform .2s";
+      setTimeout(() => el.remove(), 210);
+    }
+    updateVideoCounts();
+  }
+
+  function clearAllVideos() {
+    state.videos.forEach((v) => URL.revokeObjectURL(v.objectUrl));
+    state.videos = [];
+    videoList.innerHTML = "";
+    updateVideoCounts();
+  }
+
+  function updateVideoCounts() {
+    const n = state.videos.length;
+    videoCountEl.textContent = `${n} / ${MAX_VIDEOS} video${n !== 1 ? "s" : ""}`;
+    videoCountEl.classList.toggle("has-files", n > 0);
+    videoClearBtn.classList.toggle("visible", n > 0);
+    videoInput.value = "";
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     GENERIC DROP ZONE SETUP
+  ═══════════════════════════════════════════════════════════════════ */
+  function setupDropZone({ zone, input, kind, allowedTypes, maxCount, maxMb, onFiles }) {
+    // Click → open file picker (the hidden input covers the zone via position:absolute)
+    zone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); }
+    });
+
+    // Drag events
+    ["dragenter", "dragover"].forEach((ev) =>
+      zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.add("drag-over"); })
+    );
+    ["dragleave", "dragend", "drop"].forEach((ev) =>
+      zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.remove("drag-over"); })
+    );
+
+    zone.addEventListener("drop", (e) => {
+      const files = filterFiles(Array.from(e.dataTransfer.files), allowedTypes, kind);
+      if (files.length) onFiles(files);
+    });
+
+    input.addEventListener("change", () => {
+      const files = filterFiles(Array.from(input.files), allowedTypes, kind);
+      if (files.length) onFiles(files);
+    });
+  }
+
+  function filterFiles(files, allowedTypes, kind) {
+    return files.filter((f) => {
+      if (!allowedTypes.has(f.type)) {
+        showToast(`"${f.name}" — unsupported ${kind} format.`, "error");
+        return false;
+      }
+      return true;
+    });
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     SIMULATED UPLOAD PROGRESS
+     In production: replace with real XHR to /api/upload
+  ═══════════════════════════════════════════════════════════════════ */
+  function simulateUpload(id, kind) {
+    const circumference = 2 * Math.PI * 16;
+    let pct = 0;
+    const interval = setInterval(() => {
+      pct += Math.random() * 18 + 6;
+      if (pct >= 100) { pct = 100; clearInterval(interval); }
+
+      if (kind === "photo") {
+        const ring = document.getElementById(`ring-${id}`);
+        const pctEl = document.getElementById(`pct-${id}`);
+        const progEl = document.getElementById(`prog-${id}`);
+        if (!ring) { clearInterval(interval); return; }
+        const offset = circumference - (pct / 100) * circumference;
+        ring.style.strokeDashoffset = offset;
+        if (pctEl) pctEl.textContent = `${Math.round(pct)}%`;
+        if (pct === 100 && progEl) {
+          setTimeout(() => progEl.classList.add("done"), 350);
+          const item = state.photos.find((p) => p.id === id);
+          if (item) item.uploaded = true;
+        }
+      } else {
+        const bar = document.getElementById(`vprog-${id}`);
+        if (!bar) { clearInterval(interval); return; }
+        bar.style.width = `${pct}%`;
+        if (pct === 100) {
+          const item = state.videos.find((v) => v.id === id);
+          if (item) item.uploaded = true;
+        }
+      }
+    }, 120);
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     VALIDATION
+  ═══════════════════════════════════════════════════════════════════ */
+  function validate() {
+    let ok = true;
+
+    const fromName = document.getElementById("hn-from-name").value.trim();
+    const toName   = document.getElementById("hn-to-name").value.trim();
+    const msgVal   = textarea.value.trim();
+    const dateVal  = dateInput.value;
+    const product  = document.getElementById("hn-product-type").value;
+    const template = document.querySelector('input[name="template_id"]:checked');
+
+    // From name
+    if (!fromName) { setFieldError("from-name", true); ok = false; }
+    else clearFieldError("from-name");
+
+    // To name
+    if (!toName) { setFieldError("to-name", true); ok = false; }
+    else clearFieldError("to-name");
+
+    // Email
+    const emailVal = document.getElementById("hn-email").value.trim();
+    if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+      setFieldError("email", true);
+      ok = false;
+    } else {
+      clearFieldError("email");
+    }
+
+    // Phone (10-digit Indian mobile starting with 6-9)
+    const phoneVal = document.getElementById("hn-phone").value.trim();
+    if (!phoneVal || !/^[6-9]\d{9}$/.test(phoneVal)) {
+      setFieldError("phone", true);
+      ok = false;
+    } else {
+      clearFieldError("phone");
+    }
+
+    // Product type
+    if (!product) { setFieldError("product-type", true); ok = false; }
+    else clearFieldError("product-type");
+
+    // Message
+    if (!msgVal) { setFieldError("message", true); ok = false; }
+    else clearFieldError("message");
+
+    // Date — must be present and not in the past
+    if (!dateVal) {
+      setFieldError("event-date", true, "Please select a date.");
+      ok = false;
+    } else {
+      const today = new Date().toISOString().split("T")[0];
+      if (dateVal < today) {
+        setFieldError("event-date", true, "Please select a future date.");
+        ok = false;
+      } else {
+        clearFieldError("event-date");
+      }
+    }
+
+    // Template
+    if (!template) {
+      document.getElementById("err-template").classList.add("visible");
+      ok = false;
+    } else {
+      document.getElementById("err-template").classList.remove("visible");
+    }
+
+    // Photos count
+    const photoErrEl = document.getElementById("err-photos");
+    if (state.photos.length > MAX_PHOTOS) {
+      photoErrEl.textContent = `Maximum ${MAX_PHOTOS} photos allowed.`;
+      photoErrEl.classList.add("visible");
+      ok = false;
+    } else {
+      photoErrEl.classList.remove("visible");
+    }
+
+    return ok;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     FORM SUBMIT — wires to /api/orders then /api/upload
+  ═══════════════════════════════════════════════════════════════════ */
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    hideGlobalError();
+
+    if (!validate()) {
+      const firstError = form.querySelector(".hn-input.error, .hn-select.error, .hn-textarea.error, .hn-date.error");
+      if (firstError) firstError.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    // Collect form data
+    const formData = {
+      from_name:      document.getElementById("hn-from-name").value.trim(),
+      to_name:        document.getElementById("hn-to-name").value.trim(),
+      custom_message: textarea.value.trim(),
+      event_date:     dateInput.value,
+      product_type:   document.getElementById("hn-product-type").value,
+      template_id:    document.querySelector('input[name="template_id"]:checked').value,
+    };
+
+    // Persist to sessionStorage for review step
+    try {
+      sessionStorage.setItem("hn_order_draft", JSON.stringify(formData));
+    } catch (_) {}
+
+    // Enter loading state
+    submitBtn.classList.add("loading");
+    submitBtn.disabled = true;
+
+    try {
+      // Create FormData to send all text inputs and files in a single request
+      const fd = new FormData();
+      fd.append("from_name",      formData.from_name);
+      fd.append("to_name",        formData.to_name);
+      fd.append("custom_message", formData.custom_message);
+      fd.append("event_date",     formData.event_date);
+      fd.append("product_type",   formData.product_type);
+      fd.append("template_id",    formData.template_id);
+      fd.append("email",          document.getElementById("hn-email").value.trim());
+      fd.append("phone",          document.getElementById("hn-phone").value.trim());
+
+      // Append photos
+      for (const photo of state.photos) {
+        fd.append("photos", photo.file);
+      }
+      // Append video (if any)
+      for (const video of state.videos) {
+        fd.append("videos", video.file);
+      }
+
+      // ── Step 1 & 2: Create order record and upload media in one go ──
+      const orderRes = await fetch("/api/orders", {
+        method:  "POST",
+        body:    fd,
+      });
+
+      if (!orderRes.ok) {
+        const err = await orderRes.json().catch(() => ({ message: "Unknown error" }));
+        throw new Error(err.message || `Order creation failed (${orderRes.status})`);
+      }
+
+      const { order_id: orderId, checkout_url } = await orderRes.json();
+
+      // ── Success ─────────────────────────────────────────────────────
+      showToast("Details saved! Taking you to checkout…", "success", 2500);
+      sessionStorage.setItem("hn_order_id", orderId);
+      sessionStorage.setItem("hn_customer_meta", JSON.stringify({
+        email: document.getElementById("hn-email").value.trim(),
+        phone: document.getElementById("hn-phone").value.trim(),
+      }));
+
+      setTimeout(() => {
+        window.location.href = checkout_url;
+      }, 1200);
+
+    } catch (err) {
+      console.error("[HeartNote] Submit error:", err);
+      showGlobalError(err.message || "Something went wrong. Please try again.");
+      submitBtn.classList.remove("loading");
+      submitBtn.disabled = false;
+    }
+  });
+
+  /* ══════════════════════════════════════════════════════════════════
+     LIVE INLINE CLEAR ON INPUT
+  ═══════════════════════════════════════════════════════════════════ */
+  document.getElementById("hn-from-name").addEventListener("input", () =>
+    clearFieldError("from-name")
+  );
+  document.getElementById("hn-to-name").addEventListener("input", () =>
+    clearFieldError("to-name")
+  );
+  document.getElementById("hn-email").addEventListener("input", () =>
+    clearFieldError("email")
+  );
+  document.getElementById("hn-phone").addEventListener("input", () =>
+    clearFieldError("phone")
+  );
+  document.getElementById("hn-product-type").addEventListener("change", () =>
+    clearFieldError("product-type")
+  );
+  document.querySelectorAll('input[name="template_id"]').forEach((r) =>
+    r.addEventListener("change", () =>
+      document.getElementById("err-template").classList.remove("visible")
+    )
+  );
+  </script>
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>My Website — HeartNote</title>
+  
+  <style>
+    :root {
+      --bg-dark:       #0d0d12;
+      --bg-card:       #181824;
+      --bg-card-hover: #1f1f2e;
+      --text-main:     #f0eaff;
+      --text-muted:    #8b849c;
+      --accent:        #c778dd;
+      --accent-soft:   rgba(199,120,221,0.12);
+      --success:       #5ab88a;
+      --success-soft:  rgba(90,184,138,0.12);
+      --error:         #e06c75;
+      --border-light:  rgba(255,255,255,0.08);
+      
+      --radius-lg:     16px;
+      --radius-md:     12px;
+      --radius-sm:     8px;
+      
+      --shadow-glow:   0 8px 32px rgba(199,120,221,0.15);
+      --font-sans:     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hn-container {
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+    }
+
+    .hn-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn 0.5s ease forwards;
+    }
+    .hn-state.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Icons */
+    .hn-icon-wrap {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .hn-icon-wrap svg { width: 40px; height: 40px; }
+    
+    .hn-icon-wrap.loading { background: var(--accent-soft); color: var(--accent); }
+    .hn-icon-wrap.success { background: var(--success-soft); color: var(--success); }
+    .hn-icon-wrap.error   { background: rgba(224,108,117,0.12); color: var(--error); }
+
+    .hn-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .hn-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 2rem;
+    }
+
+    /* Loading Pulse */
+    .pulse-ring {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      animation: pulseAnim 2s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+    @keyframes pulseAnim {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    /* Premium Preview Card */
+    .hn-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      text-align: left;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+
+    /* Hero Image */
+    .hn-hero {
+      width: 100%;
+      height: 220px;
+      background-color: var(--bg-dark);
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid var(--border-light);
+      position: relative;
+    }
+    .hn-hero::after {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 100px;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    }
+    .hn-hero-badge {
+      position: absolute;
+      bottom: 1rem;
+      left: 1.5rem;
+      z-index: 10;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #fff;
+    }
+
+    .hn-card-content {
+      padding: 1.5rem;
+    }
+
+    .hn-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--success-soft);
+      color: var(--success);
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hn-status-badge svg { width: 14px; height: 14px; }
+
+    /* URL Display inside Card */
+    .hn-url-box {
+      background: rgba(0,0,0,0.2);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .hn-url-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Meta Details */
+    .hn-preview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem 1rem;
+    }
+    .hn-preview-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .hn-preview-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .hn-preview-value {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    /* Buttons */
+    .hn-btn {
+      width: 100%;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+      margin-bottom: 0.75rem;
+      text-decoration: none;
+    }
+    .hn-btn svg { width: 18px; height: 18px; }
+    
+    .hn-btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: var(--shadow-glow);
+    }
+    .hn-btn-primary:hover {
+      background: #b661cc;
+      transform: translateY(-1px);
+    }
+    
+    .hn-btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+    }
+    .hn-btn-whatsapp:hover {
+      background: #20bd5a;
+      transform: translateY(-1px);
+    }
+
+    .hn-btn-secondary {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-light);
+    }
+    .hn-btn-secondary:hover {
+      background: rgba(255,255,255,0.05);
+      color: var(--text-main);
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .action-grid .hn-btn { margin-bottom: 0; }
+    
+    /* Toast Notification */
+    .hn-toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      padding: 0.75rem 1.5rem;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 1000;
+    }
+    .hn-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="hn-container">
+
+    <!-- STATE: LOADING -->
+    <div class="hn-state active" id="state-loading">
+      <div class="hn-icon-wrap loading" style="position: relative;">
+        <div class="pulse-ring"></div>
+        <i data-lucide="sparkles"></i>
+      </div>
+      <h1 class="hn-title">Generating your website...</h1>
+      <p class="hn-subtitle">We are weaving the magic together. This usually takes a few seconds.</p>
+    </div>
+
+    <!-- STATE: SUCCESS -->
+    <div class="hn-state" id="state-success">
+      <h1 class="hn-title" style="margin-bottom: 1.5rem;">My Website</h1>
+      
+      <div class="hn-card">
+        <div class="hn-hero" id="preview-hero">
+          <div class="hn-hero-badge" id="val-product">Premium Template</div>
+        </div>
+        
+        <div class="hn-card-content">
+          <div class="hn-status-badge">
+            <i data-lucide="check-circle-2"></i> Website Live
+          </div>
+
+          <div class="hn-url-box">
+            <div class="hn-url-text" id="site-url">https://heartnote.in/w/xxxx</div>
+          </div>
+
+          <div class="hn-preview">
+            <div class="hn-preview-item">
+              <span class="hn-preview-label">From</span>
+              <span class="hn-preview-value" id="val-from">Loading...</span>
+            </div>
+            <div class="hn-preview-item">
+              <span class="hn-preview-label">To</span>
+              <span class="hn-preview-value" id="val-recipient">Loading...</span>
+            </div>
+            <div class="hn-preview-item">
+              <span class="hn-preview-label">Date Generated</span>
+              <span class="hn-preview-value" id="val-date">Loading...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#" id="btn-view" target="_blank" class="hn-btn hn-btn-primary">
+        <i data-lucide="external-link"></i> Open Website
+      </a>
+      
+      <div class="action-grid">
+        <button id="btn-copy" class="hn-btn hn-btn-secondary">
+          <i data-lucide="copy"></i> Copy Link
+        </button>
+        <button id="btn-qr" class="hn-btn hn-btn-secondary">
+          <i data-lucide="qr-code"></i> Download QR
+        </button>
+      </div>
+
+      <a href="#" id="btn-whatsapp" target="_blank" class="hn-btn hn-btn-whatsapp">
+        <i data-lucide="message-circle"></i> Share on WhatsApp
+      </a>
+      
+      <a href="/customer-form.html" class="hn-btn hn-btn-secondary" style="margin-top: 1.5rem; border-color: transparent;">
+        <i data-lucide="plus"></i> Create New Website
+      </a>
+    </div>
+
+    <!-- STATE: ERROR -->
+    <div class="hn-state" id="state-error">
+      <div class="hn-icon-wrap error">
+        <i data-lucide="alert-circle"></i>
+      </div>
+      <h1 class="hn-title">Oops!</h1>
+      <p class="hn-subtitle" id="error-message">We couldn't load your website.</p>
+      <button class="hn-btn hn-btn-secondary" onclick="window.location.reload()">
+        Try Again
+      </button>
+    </div>
+
+  </div>
+
+  <div class="hn-toast" id="toast">Copied!</div>
+
+  <script>
+    lucide.createIcons();
+
+    function showState(stateId) {
+      document.querySelectorAll('.hn-state').forEach(el => el.classList.remove('active'));
+      document.getElementById(stateId).classList.add('active');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    async function downloadQR(url) {
+      try {
+        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(url)}`;
+        const res = await fetch(qrUrl);
+        const blob = await res.blob();
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `HeartNote-QR.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(a.href);
+        showToast('QR Code downloaded!');
+      } catch (err) {
+        showToast('Failed to download QR code.');
+      }
+    }
+
+    async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const orderId = params.get('order');
+
+      if (!orderId) {
+        document.getElementById('error-message').textContent = "No order ID found.";
+        showState('state-error');
+        return;
+      }
+
+      const maxRetries = 20;
+      let retries = 0;
+
+      const checkStatus = async () => {
+        try {
+          const res = await fetch(`/api/payment/status/${orderId}`);
+          if (!res.ok) throw new Error("Failed to fetch status");
+          const data = await res.json();
+
+          if (data.status === "live") {
+            populateSuccess(data);
+            showState('state-success');
+          } else if (data.status === "failed") {
+            document.getElementById('error-message').textContent = "Generation failed. Please contact support.";
+            showState('state-error');
+          } else if (retries < maxRetries) {
+            retries++;
+            setTimeout(checkStatus, 2000);
+          } else {
+            document.getElementById('error-message').textContent = "Taking longer than expected. We'll email you when ready.";
+            showState('state-error');
+          }
+        } catch (err) {
+          console.error(err);
+          document.getElementById('error-message').textContent = "Network error checking status.";
+          showState('state-error');
+        }
+      };
+
+      checkStatus();
+    }
+
+    function populateSuccess(data) {
+      const finalUrl = data.websiteUrl || (window.location.origin + '/w/' + data.websiteId);
+      
+      document.getElementById('site-url').textContent = finalUrl;
+      document.getElementById('btn-view').href = finalUrl;
+      
+      // WhatsApp
+      const waText = encodeURIComponent(`I made a special ${data.productType || 'gift'} website just for you! 💖\n\nCheck it out here: ${finalUrl}`);
+      document.getElementById('btn-whatsapp').href = `https://api.whatsapp.com/send?text=${waText}`;
+
+      // Card
+      document.getElementById('val-product').textContent = (data.productType || 'HeartNote') + " Template";
+      document.getElementById('val-from').textContent = data.fromName || 'Someone';
+      document.getElementById('val-recipient').textContent = data.recipientName || 'Someone Special';
+      
+      if (data.generatedAt) {
+        const dateObj = new Date(data.generatedAt);
+        document.getElementById('val-date').textContent = dateObj.toLocaleDateString(undefined, { 
+          month: 'short', day: 'numeric', year: 'numeric' 
+        });
+      }
+
+      // Hero Image
+      if (data.heroImage) {
+        document.getElementById('preview-hero').style.backgroundImage = `url('${data.heroImage}')`;
+      } else {
+        // Fallback placeholder pattern
+        document.getElementById('preview-hero').style.background = 'linear-gradient(45deg, var(--bg-card), var(--bg-card-hover))';
+      }
+
+      // Actions
+      document.getElementById('btn-copy').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(finalUrl);
+          showToast('Link copied to clipboard!');
+        } catch (err) {
+          showToast('Failed to copy link.');
+        }
+      });
+
+      document.getElementById('btn-qr').addEventListener('click', () => downloadQR(finalUrl));
+    }
+
+    init();
+  </script>
+</body>
+</html>

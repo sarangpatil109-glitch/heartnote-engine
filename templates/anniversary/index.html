@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Anniversary — {{from_name}} & {{to_name}}</title>
+    {{og_tags}}
+    <!-- Premium Styling -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- Lucide Vector Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+
+    <!-- ==========================================
+         1. LUXURY LOADER
+         ========================================== -->
+    <div id="luxury-loader">
+      <div class="loader-content">
+        <div class="loader-logo">{{from_name_initial}} &amp; {{to_name_initial}}</div>
+        <div class="luxury-divider" style="margin: 0.5rem 0;">
+          <i data-lucide="heart"></i>
+        </div>
+        <div class="loader-progress-track">
+          <div class="loader-progress-bar"></div>
+        </div>
+        <div class="loader-text">Preparing Love Story (0%)</div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         2. HERO SECTION
+         ========================================== -->
+    <section id="hero">
+      <div class="hero-background-media">
+        <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1920" alt="Cinematic Couple" />
+      </div>
+      <div class="hero-content">
+        <span class="uppercase-track glow-text">Happy Anniversary</span>
+        <h1 class="hero-names">{{from_name}} <span>&</span> {{to_name}}</h1>
+        <p class="hero-subtitle">Celebrating our beautiful journey of love, laughter, and forever together ❤️</p>
+        <div class="luxury-divider">
+          <i data-lucide="sparkles"></i>
+        </div>
+        <a href="#story" class="btn-luxury">Explore Our Story <i data-lucide="arrow-right"></i></a>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. OUR LOVE STORY (Storytelling)
+         ========================================== -->
+    <section id="story">
+      <div class="container">
+        <div class="section-header reveal-hidden">
+          <span class="subtitle">Our Genesis</span>
+          <h2 class="title">How It All Began</h2>
+          <div class="luxury-divider"><i data-lucide="heart"></i></div>
+        </div>
+        <div class="grid-2">
+          <div class="story-image-frame reveal-hidden">
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200" alt="Beautiful Anniversary Walk" />
+          </div>
+          <div class="story-text-container reveal-hidden">
+            <p>{{message}}</p>
+            <div class="story-signature">Forever Yours, {{from_name}}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         4. RELATIONSHIP TIMELINE
+         ========================================== -->
+    <section id="timeline">
+      <div class="container">
+        <div class="section-header reveal-hidden">
+          <span class="subtitle">Our Milestones</span>
+          <h2 class="title">Relationship Journey</h2>
+          <div class="luxury-divider"><i data-lucide="milestone"></i></div>
+        </div>
+        <div class="timeline-container">
+          <div class="timeline-line"></div>
+          
+          <!-- Node 1: Met -->
+          <div class="timeline-item">
+            <div class="timeline-badge"></div>
+            <div class="glass-card">
+              <span class="timeline-date">October 14, 2018</span>
+              <h3 class="timeline-title">The First Glimpse</h3>
+              <p class="timeline-desc">Our eyes met in a crowded cafe. Time stood still as you smiled, and I knew in that singular heartbeat that my entire world was about to change forever.</p>
+              <div class="timeline-media">
+                <img src="https://images.unsplash.com/photo-1464746133101-a2c3f88e0dd9?q=80&w=600" alt="Cafe Meetup" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Node 2: First Date -->
+          <div class="timeline-item">
+            <div class="timeline-badge"></div>
+            <div class="glass-card">
+              <span class="timeline-date">November 2, 2018</span>
+              <h3 class="timeline-title">The First Date</h3>
+              <p class="timeline-desc">A stroll through the autumn park under soft street lanterns, eating cold ice cream in the breeze, talking about constellations and childhood dreams until dawn.</p>
+              <div class="timeline-media">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=600" alt="Autumn Walk" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Node 3: The Proposal -->
+          <div class="timeline-item">
+            <div class="timeline-badge"></div>
+            <div class="glass-card">
+              <span class="timeline-date">March 24, 2021</span>
+              <h3 class="timeline-title">The "Yes" Moment</h3>
+              <p class="timeline-desc">On bended knee atop a wind-swept cliff at sunset, with a golden ring and a trembling voice, you said "Yes" and made me the happiest soul in the universe.</p>
+              <div class="timeline-media">
+                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=600" alt="Proposal" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Node 4: The Wedding -->
+          <div class="timeline-item">
+            <div class="timeline-badge"></div>
+            <div class="glass-card">
+              <span class="timeline-date">December 18, 2023</span>
+              <h3 class="timeline-title">The Big Day</h3>
+              <p class="timeline-desc">Surrounded by warmth, glowing fairy lights, and tears of joy, we pledged our forevers. Our hearts beat as one, sealed by a beautiful promise under the canopy.</p>
+              <div class="timeline-media">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600" alt="Wedding Light Grid" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         5. MEMORY GALLERY
+         ========================================== -->
+    <section id="gallery">
+      <div class="container">
+        <div class="section-header reveal-hidden">
+          <span class="subtitle">Captured Glances</span>
+          <h2 class="title">Memory Polaroid Wall</h2>
+          <div class="luxury-divider"><i data-lucide="camera"></i></div>
+        </div>
+        
+        <div class="gallery-grid">
+          <div class="gallery-grid-item reveal-hidden">
+            <div class="polaroid-frame">
+              <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=600" alt="Laughing Together" />
+              <div class="caption">Pure Laughter</div>
+            </div>
+          </div>
+          <div class="gallery-grid-item reveal-hidden">
+            <div class="polaroid-frame">
+              <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=600" alt="Picnic Date" />
+              <div class="caption">Summer Picnics</div>
+            </div>
+          </div>
+          <div class="gallery-grid-item reveal-hidden">
+            <div class="polaroid-frame">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=600" alt="Golden Rays" />
+              <div class="caption">Golden Hours</div>
+            </div>
+          </div>
+          <div class="gallery-grid-item reveal-hidden">
+            <div class="polaroid-frame">
+              <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600" alt="Romantic Sunset" />
+              <div class="caption">Ocean Sunsets</div>
+            </div>
+          </div>
+          <div class="gallery-grid-item reveal-hidden">
+            <div class="polaroid-frame">
+              <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?q=80&w=600" alt="Beach Days" />
+              <div class="caption">Cozy Shorelines</div>
+            </div>
+          </div>
+          <div class="gallery-grid-item reveal-hidden">
+            <div class="polaroid-frame">
+              <img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?q=80&w=600" alt="Adventure drive" />
+              <div class="caption">Roadtrip Views</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fullscreen Lightbox Portal -->
+    <div id="lightbox">
+      <button class="lightbox-close"><i data-lucide="x"></i></button>
+      <button class="lightbox-prev"><i data-lucide="chevron-left" style="width: 32px; height: 32px;"></i></button>
+      <div class="lightbox-content-wrapper">
+        <img class="lightbox-img" src="" alt="Active View" />
+        <div class="lightbox-caption"></div>
+      </div>
+      <button class="lightbox-next"><i data-lucide="chevron-right" style="width: 32px; height: 32px;"></i></button>
+    </div>
+
+    <!-- ==========================================
+         6. VIDEO MEMORIES
+         ========================================== -->
+    <section id="videos">
+      <div class="container">
+        <div class="section-header reveal-hidden">
+          <span class="subtitle">Motion Clips</span>
+          <h2 class="title">Video Memories</h2>
+          <div class="luxury-divider"><i data-lucide="video"></i></div>
+        </div>
+        <div class="video-grid">
+          
+          <!-- Native MP4 clip -->
+          <div class="video-card reveal-hidden" data-video-url="https://assets.mixkit.co/videos/preview/mixkit-holding-hands-of-couple-in-love-41804-large.mp4">
+            <div class="video-thumbnail-wrapper">
+              <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=800" alt="Holding Hands" />
+            </div>
+            <div class="video-play-btn">
+              <i data-lucide="play" style="width: 20px; height: 20px; margin-left: 2px;"></i>
+            </div>
+            <div class="video-overlay">
+              <span class="font-mono text-gold" style="font-size: 0.75rem;">0:15 Secs</span>
+              <h3 class="video-title">Gently Holding Hands</h3>
+            </div>
+          </div>
+
+          <!-- YouTube Embed / or standard clip -->
+          <div class="video-card reveal-hidden" data-video-url="https://assets.mixkit.co/videos/preview/mixkit-young-couple-walking-in-a-sunny-park-41801-large.mp4">
+            <div class="video-thumbnail-wrapper">
+              <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=800" alt="Sunny Park Walk" />
+            </div>
+            <div class="video-play-btn">
+              <i data-lucide="play" style="width: 20px; height: 20px; margin-left: 2px;"></i>
+            </div>
+            <div class="video-overlay">
+              <span class="font-mono text-gold" style="font-size: 0.75rem;">0:12 Secs</span>
+              <h3 class="video-title">Walking in the Rays</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Lightbox Player Portal -->
+    <div id="video-lightbox">
+      <button class="video-lightbox-close"><i data-lucide="x"></i></button>
+      <div class="video-lightbox-container">
+        <div class="video-lightbox-player-box w-full h-full"></div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         7. VOICE MESSAGE
+         ========================================== -->
+    <section id="voice">
+      <div class="container">
+        <div class="section-header reveal-hidden">
+          <span class="subtitle">Whispers of Love</span>
+          <h2 class="title">A Voice Message For You</h2>
+          <div class="luxury-divider"><i data-lucide="mic"></i></div>
+        </div>
+        <div class="voice-player-card glass-card reveal-hidden">
+          <div class="voice-header">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150" alt="Avatar" class="voice-avatar" />
+            <div class="voice-info">
+              <h4>{{from_name}}'s Voice Memo</h4>
+              <p>Recorded with Love &bull; 2 Mins Ago</p>
+            </div>
+          </div>
+          
+          <div class="voice-visualizer">
+            <!-- 30 visualizer wavebars -->
+            <div class="voice-wave-bar"></div><div class="voice-wave-bar"></div><div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div><div class="voice-wave-bar"></div><div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div><div class="voice-wave-bar"></div><div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div><div class="voice-wave-bar"></div><div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div><div class="voice-wave-bar"></div><div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div><div class="voice-wave-bar"></div><div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div><div class="voice-wave-bar"></div><div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div><div class="voice-wave-bar"></div><div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div><div class="voice-wave-bar"></div><div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div><div class="voice-wave-bar"></div><div class="voice-wave-bar"></div>
+          </div>
+
+          <div class="voice-controls">
+            <div class="voice-time" id="voice-duration">0:00 / 0:00</div>
+            <button class="voice-play-pause-btn" id="voice-play-btn">
+              <i data-lucide="play" style="width: 24px; height: 24px; margin-left: 2px;"></i>
+            </button>
+            <div class="voice-time font-mono" style="opacity: 0.6;"><i data-lucide="volume-2" style="width: 16px; height: 16px; vertical-align: middle;"></i> 100%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         8. OUR FAVORITE MOMENTS
+         ========================================== -->
+    <section id="favorites">
+      <div class="container">
+        <div class="section-header reveal-hidden">
+          <span class="subtitle">Aura of Us</span>
+          <h2 class="title">Our Favorite Moments</h2>
+          <div class="luxury-divider"><i data-lucide="star"></i></div>
+        </div>
+        <div class="moments-grid">
+          
+          <div class="moment-card reveal-hidden">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=600" alt="Paris Trip" class="moment-img" />
+            <div class="moment-glass-overlay">
+              <span class="moment-tag">Spring 2019</span>
+              <h3 class="moment-title">Lost in Paris</h3>
+              <p class="moment-desc">Sipping golden champagne in a cobblestone alley under the glowing Eiffel Tower, getting lost and laughing in the rain.</p>
+            </div>
+          </div>
+
+          <div class="moment-card reveal-hidden">
+            <img src="https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?q=80&w=600" alt="Stargazing" class="moment-img" />
+            <div class="moment-glass-overlay">
+              <span class="moment-tag">Winter 2021</span>
+              <h3 class="moment-title">Cosmic Stargazing</h3>
+              <p class="moment-desc">Wrapped in three heavy blankets atop our camper van, tracing falling meteors and drinking piping-hot spiced hot chocolate.</p>
+            </div>
+          </div>
+
+          <div class="moment-card reveal-hidden">
+            <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=600" alt="Kitchen disaster" class="moment-img" />
+            <div class="moment-glass-overlay">
+              <span class="moment-tag">Autumn 2022</span>
+              <h3 class="moment-title">Pasta Disasters</h3>
+              <p class="moment-desc">Trying to make handmade ravioli from scratch, setting off the smoke alarm, and ending up eating delicious cheap local pizza on the kitchen floor.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         9. REASONS I LOVE YOU
+         ========================================== -->
+    <section id="reasons">
+      <div class="container">
+        <div class="section-header reveal-hidden">
+          <span class="subtitle">Unending Devotion</span>
+          <h2 class="title">Reasons I Love You</h2>
+          <div class="luxury-divider"><i data-lucide="sparkles"></i></div>
+        </div>
+        <div class="reasons-grid">
+          
+          <!-- Reason 1 -->
+          <div class="flip-card-container reveal-hidden">
+            <div class="flip-card">
+              <div class="flip-card-front">
+                <div class="reason-icon"><i data-lucide="smile"></i></div>
+                <div>
+                  <span class="reason-num">01 / Infinite</span>
+                  <h3 class="reason-title">Your Joyful Laugh</h3>
+                </div>
+              </div>
+              <div class="flip-card-back">
+                <p class="reason-back-desc">"Your laugh is my absolute favorite sound in the universe. It sweeps away the gray clouds and lights up any room instantly."</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reason 2 -->
+          <div class="flip-card-container reveal-hidden">
+            <div class="flip-card">
+              <div class="flip-card-front">
+                <div class="reason-icon"><i data-lucide="shield"></i></div>
+                <div>
+                  <span class="reason-num">02 / Infinite</span>
+                  <h3 class="reason-title">My Absolute Safe Haven</h3>
+                </div>
+              </div>
+              <div class="flip-card-back">
+                <p class="reason-back-desc">"In your arms, the roaring noise of the world fades into whispers. You are my home, my comfort, and my absolute peace."</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reason 3 -->
+          <div class="flip-card-container reveal-hidden">
+            <div class="flip-card">
+              <div class="flip-card-front">
+                <div class="reason-icon"><i data-lucide="compass"></i></div>
+                <div>
+                  <span class="reason-num">03 / Infinite</span>
+                  <h3 class="reason-title">Your Boundless Grace</h3>
+                </div>
+              </div>
+              <div class="flip-card-back">
+                <p class="reason-back-desc">"You navigate the storms with elegance and support my wildest ideas. You make me want to grow into a better version of myself every single day."</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         10. LOVE LETTER (Wax sealed envelope)
+         ========================================== -->
+    <section id="letter">
+      <div class="container">
+        <div class="section-header reveal-hidden">
+          <span class="subtitle">Written in Gold</span>
+          <h2 class="title">My Secret Love Letter</h2>
+          <div class="luxury-divider"><i data-lucide="mail"></i></div>
+        </div>
+        <div class="letter-section-container reveal-hidden">
+          
+          <div class="envelope-wrapper">
+            <div class="envelope">
+              <div class="flap"></div>
+              <div class="pocket"></div>
+              <div class="wax-seal"></div>
+              
+              <div class="letter-sheet">
+                <div class="letter-sheet-inner">
+                  <div class="letter-content-text">
+                    My Dearest {{to_name}},<br/><br/>
+                    {{message}}<br/><br/>
+                    Happy Anniversary, my beautiful soul. Our story remains my favourite masterpiece.
+                  </div>
+                  <div class="letter-sign">{{from_name}} • {{event_date}}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         11. MUSIC PLAYER (Floating Mini Player overlay)
+         ========================================== -->
+    <div id="floating-music-player">
+      <div class="vinyl-disc"></div>
+      <div class="player-details">
+        <span class="player-song-title">Melody of Us</span>
+        <span class="player-song-artist">Ambient Piano</span>
+      </div>
+      <div class="player-mini-controls">
+        <button class="player-btn" id="player-play-btn"><i data-lucide="play" style="width: 16px; height: 16px;"></i></button>
+        <button class="player-btn" id="player-next-btn"><i data-lucide="skip-forward" style="width: 16px; height: 16px;"></i></button>
+        <button class="player-btn" id="player-list-btn"><i data-lucide="list-music" style="width: 16px; height: 16px;"></i></button>
+      </div>
+
+      <!-- Floating playlist panel -->
+      <div class="playlist-panel">
+        <div class="playlist-title">Our Playlist</div>
+        <div class="playlist-tracks-list"></div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         12. ANNIVERSARY COUNTDOWN
+         ========================================== -->
+    <section id="countdown">
+      <div class="container">
+        <div class="section-header reveal-hidden">
+          <span class="subtitle">Golden Clock</span>
+          <h2 class="title">Our Time in Love</h2>
+          <div class="luxury-divider"><i data-lucide="clock"></i></div>
+        </div>
+        <div class="countdown-box glass-card reveal-hidden">
+          <h3 class="font-serif" style="font-size: 2.2rem; margin-bottom: 0.5rem;">Time Since We Met</h3>
+          <p class="font-italic" style="opacity: 0.7; font-size: 1.1rem; color: var(--color-gold-light);">Every microsecond with you is pure golden magic.</p>
+          
+          <div class="countdown-grid">
+            <div class="countdown-card">
+              <span class="countdown-num" id="countup-years">00</span>
+              <span class="countdown-label">Years</span>
+            </div>
+            <div class="countdown-card">
+              <span class="countdown-num" id="countup-months">00</span>
+              <span class="countdown-label">Months</span>
+            </div>
+            <div class="countdown-card">
+              <span class="countdown-num" id="countup-days">00</span>
+              <span class="countdown-label">Days</span>
+            </div>
+          </div>
+          
+          <div class="luxury-divider" style="margin: 3rem 0 2rem 0;"><i data-lucide="sparkle"></i></div>
+          
+          <h3 class="font-serif" style="font-size: 1.8rem; margin-bottom: 0.5rem;">Next Milestone Countdown</h3>
+          <p class="font-mono text-gold uppercase-track" style="font-size: 0.75rem; opacity: 0.85;">Hours until our next Anniversary</p>
+          
+          <div class="countdown-grid" style="margin-top: 1.5rem;">
+            <div class="countdown-card">
+              <span class="countdown-num" id="countdown-days">00</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-card">
+              <span class="countdown-num" id="countdown-hours">00</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-card">
+              <span class="countdown-num" id="countdown-mins">00</span>
+              <span class="countdown-label">Mins</span>
+            </div>
+            <div class="countdown-card">
+              <span class="countdown-num" id="countdown-secs">00</span>
+              <span class="countdown-label">Secs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         13. FUTURE DREAMS
+         ========================================== -->
+    <section id="dreams">
+      <div class="container">
+        <div class="section-header reveal-hidden">
+          <span class="subtitle">Ethereal Tomorrow</span>
+          <h2 class="title">Our Future Dreams</h2>
+          <div class="luxury-divider"><i data-lucide="compass"></i></div>
+        </div>
+        
+        <div class="dreams-bento">
+          
+          <!-- Dream 1 -->
+          <div class="glass-card dream-item-card reveal-hidden">
+            <span class="dream-tag">Adventure</span>
+            <h3 class="dream-title">Northern Lights Escape</h3>
+            <p class="dream-desc">Huddling inside a transparent glass igloo in Iceland, watching the cosmic emerald ribbons dance across the starry polar skies.</p>
+          </div>
+
+          <!-- Dream 2 -->
+          <div class="glass-card dream-item-card reveal-hidden">
+            <span class="dream-tag">Sanctuary</span>
+            <h3 class="dream-title">Our Custom Lake Cabin</h3>
+            <p class="dream-desc">Building a handcrafted wooden cottage on a misty mountain lake shore, with a fireplace, massive bookshelf, and an outdoor hot tub to watch the constellations.</p>
+          </div>
+
+          <!-- Dream 3 -->
+          <div class="glass-card dream-item-card reveal-hidden">
+            <span class="dream-tag">Companionship</span>
+            <h3 class="dream-title">Adopting Our Golden Retriever</h3>
+            <p class="dream-desc">A clumsy, golden fur-ball running down our wooden hallways, chewing shoes, and tagging along on all our misty morning forest walks.</p>
+          </div>
+
+          <!-- Dream 4 -->
+          <div class="glass-card dream-item-card reveal-hidden">
+            <span class="dream-tag">Legacy</span>
+            <h3 class="dream-title">Growing Old Gracefully</h3>
+            <p class="dream-desc">Sitting in matching rocking chairs, grey-haired and wrinkled, holding hands and smiling at the legacy of pure golden love we constructed together.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         14. INTERACTIVE MEMORY BOOK
+         ========================================== -->
+    <section id="memorybook">
+      <div class="container">
+        <div class="section-header reveal-hidden">
+          <span class="subtitle">Paper Hearts</span>
+          <h2 class="title">Interactive Memory Journal</h2>
+          <div class="luxury-divider"><i data-lucide="book-open"></i></div>
+        </div>
+        <div class="memory-book-section-wrapper reveal-hidden">
+          <div class="book-container">
+            <div class="book">
+              
+              <!-- Page 1: Cover -->
+              <div class="book-page first">
+                <div class="page-face" style="background: linear-gradient(135deg, var(--color-wine-dark), var(--color-wine)); color: var(--color-cream); text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 2px solid var(--color-gold);">
+                  <div class="reason-icon" style="color: var(--color-gold); border-color: var(--color-gold); margin-bottom: 2rem;"><i data-lucide="book-open" style="width: 32px; height: 32px;"></i></div>
+                  <h3 class="book-heading" style="color: var(--color-cream); font-size: 2.4rem;">Our Scrapbook</h3>
+                  <div class="luxury-divider" style="margin: 1.5rem 0;"><i data-lucide="heart"></i></div>
+                  <p class="font-italic" style="opacity: 0.8; font-size: 1.2rem;">Click Pages to Flip & Turn</p>
+                </div>
+              </div>
+
+              <!-- Page 2: Inside Cover & Introduction -->
+              <div class="book-page">
+                <div class="page-face">
+                  <h3 class="book-heading">Volume 1: Dawn</h3>
+                  <div class="book-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1507504038482-76210f242e7f?q=80&w=400" alt="Scrapbook Insert" />
+                  </div>
+                  <p class="book-text-style">Every day we wrote words onto blank pages. Sometimes we made spelling errors, other times the lines were perfect.</p>
+                  <p class="book-text-style">But looking back, each ink drop has been filled with your grace, {{to_name}}.</p>
+                  <div class="book-footer">
+                    <span>Page 1 of 4</span>
+                    <span>Autumn Met</span>
+                  </div>
+                </div>
+                
+                <!-- Page 2 Back / Page 3 Spread -->
+                <div class="page-face back">
+                  <h3 class="book-heading">A Simple Promise</h3>
+                  <p class="book-text-style" style="font-size: 1.25rem; font-style: italic; line-height: 1.8; margin-top: 1.5rem;">"I promise to stand beside you in the quiet moments when the cheers fade, to make you tea when you're tired, and to love you more with every tick of the clock."</p>
+                  <p class="book-text-style">&mdash; {{from_name}}, {{event_date}}</p>
+                  <div class="book-image-wrap" style="height: 120px; margin-top: 1.5rem;">
+                    <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?q=80&w=400" alt="Ring close" />
+                  </div>
+                  <div class="book-footer">
+                    <span>Page 2 of 4</span>
+                    <span>Wedding Vows</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Page 3: Spreads -->
+              <div class="book-page">
+                <div class="page-face">
+                  <h3 class="book-heading">Our Traveling Soul</h3>
+                  <p class="book-text-style">Traveling wasn't just about the maps or checking tourist boxes. It was about falling asleep on your shoulder in noisy transit, and watching starry night ridges together.</p>
+                  <div class="grid-2" style="gap: 1rem; margin-top: 1rem;">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=250" style="width: 100%; height: 130px; object-fit: cover; border-radius: 4px;" />
+                    <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?q=80&w=250" style="width: 100%; height: 130px; object-fit: cover; border-radius: 4px;" />
+                  </div>
+                  <div class="book-footer">
+                    <span>Page 3 of 4</span>
+                    <span>Wanderlust</span>
+                  </div>
+                </div>
+                <div class="page-face back" style="background: #faf7f0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                  <div class="reason-icon" style="color: var(--color-wine); border-color: rgba(0,0,0,0.08); margin-bottom: 1.5rem;"><i data-lucide="infinity"></i></div>
+                  <h3 class="book-heading" style="margin-bottom: 0.5rem;">The Horizon</h3>
+                  <p class="book-text-style" style="font-style: italic;">"To be continued..."</p>
+                  <p class="book-text-style" style="font-size: 0.95rem; opacity: 0.7;">We have countless volumes yet to compose.</p>
+                  <div class="book-footer">
+                    <span>Page 4 of 4</span>
+                    <span>Forever</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          
+          <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 2rem;">
+            <button id="book-prev-btn" class="btn-luxury-outline" style="padding: 0.75rem 1.5rem;"><i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i> Prev</button>
+            <button id="book-next-btn" class="btn-luxury-outline" style="padding: 0.75rem 1.5rem;">Next <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         15. GIFT REVEAL
+         ========================================== -->
+    <section id="gift">
+      <div class="container">
+        <div class="section-header reveal-hidden">
+          <span class="subtitle">A Golden Surprise</span>
+          <h2 class="title">Reveal Your Gift</h2>
+          <div class="luxury-divider"><i data-lucide="gift"></i></div>
+        </div>
+        <div class="gift-section-wrapper reveal-hidden">
+          <p class="font-italic" style="font-size: 1.25rem; color: var(--color-rose-gold); margin-bottom: 2rem;">You've always said I spoil you, but today is special. Tap below to lift the velvet lid.</p>
+          
+          <div class="gift-box-container">
+            <div class="gift-box">
+              <div class="box-lid">
+                <div class="ribbon-v"></div>
+              </div>
+              <div class="bow"></div>
+              <div class="box-body">
+                <div class="ribbon-v"></div>
+                <div class="ribbon-h"></div>
+              </div>
+            </div>
+            
+            <div class="gift-reward" style="margin-top: 3rem; width: 100%;">
+              <div class="gift-reveal-content backdrop-blur">
+                <span class="uppercase-track">VIP PASS KEY</span>
+                <h3 class="font-serif" style="font-size: 2.2rem; margin: 0.5rem 0; color: var(--color-gold-light);">Our Private Spa Weekend Retreat</h3>
+                <div class="gift-card-badge">COUPON CODE: MEERAMORE7</div>
+                <p class="gift-details-p">Two nights of deep relaxation, mineral massage therapies, thermal spring infinity pools, and candle-lit romantic dining in the misty valley of hills.</p>
+                
+                <div class="luxury-divider" style="margin: 2rem 0;"><i data-lucide="qrcode"></i></div>
+                
+                <!-- Luxury simulated vector QR code -->
+                <div style="display: inline-block; padding: 1rem; background: #ffffff; border-radius: var(--radius-md); box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 2px solid var(--color-gold);">
+                  <svg width="120" height="120" viewBox="0 0 100 100" style="display: block;">
+                    <!-- QR details drawn elegantly in gold/burgundy -->
+                    <rect x="0" y="0" width="100" height="100" fill="white" />
+                    <!-- Outer positioning blocks -->
+                    <rect x="5" y="5" width="25" height="25" fill="#240a10" />
+                    <rect x="10" y="10" width="15" height="15" fill="white" />
+                    <rect x="13" y="13" width="9" height="9" fill="#d4af37" />
+                    
+                    <rect x="70" y="5" width="25" height="25" fill="#240a10" />
+                    <rect x="75" y="10" width="15" height="15" fill="white" />
+                    <rect x="78" y="13" width="9" height="9" fill="#d4af37" />
+                    
+                    <rect x="5" y="70" width="25" height="25" fill="#240a10" />
+                    <rect x="10" y="75" width="15" height="15" fill="white" />
+                    <rect x="13" y="78" width="9" height="9" fill="#d4af37" />
+                    
+                    <!-- Center points -->
+                    <rect x="42" y="42" width="16" height="16" fill="#240a10" />
+                    <circle cx="50" cy="50" r="5" fill="#d4af37" />
+                    
+                    <!-- Random bits -->
+                    <rect x="40" y="5" width="8" height="12" fill="#240a10" />
+                    <rect x="55" y="15" width="10" height="8" fill="#d4af37" />
+                    <rect x="45" y="75" width="12" height="14" fill="#240a10" />
+                    <rect x="75" y="45" width="15" height="10" fill="#240a10" />
+                    <rect x="85" y="75" width="10" height="10" fill="#d4af37" />
+                  </svg>
+                </div>
+                <p class="font-mono" style="font-size: 0.75rem; opacity: 0.6; margin-top: 1rem;">SCAN TO CONFIRM LUXURY RESERVATION</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         16. FINAL FOREVER MESSAGE
+         ========================================== -->
+    <section id="forever">
+      <div class="forever-content">
+        <span class="uppercase-track glow-text" style="letter-spacing: 0.4em;">To Eternity</span>
+        <h2 class="forever-text">Because every love story is beautiful...<br/>but ours is my <span>favourite</span>.</h2>
+        <div class="luxury-divider" style="margin: 2.5rem 0;">
+          <i data-lucide="infinity" style="width: 32px; height: 32px;"></i>
+        </div>
+        <p class="forever-sub">Happy Anniversary, {{to_name}}. Forever &amp; Always. ❤️</p>
+      </div>
+    </section>
+
+    <!-- Global Application Boots Layer -->
+    <script src="script.js"></script>
+    
+    <!-- Initialize Icons instantly on browser parse -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        if (window.lucide) {
+          window.lucide.createIcons();
+        }
+      });
+    </script>
+  </body>
+</html>
